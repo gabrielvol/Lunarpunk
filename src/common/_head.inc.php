@@ -17,7 +17,7 @@
 
 <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
 <meta http-equiv="Window-Target" content="_value">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="<?php echo !empty($entorno_privado) ? 'noindex,nofollow' : 'index,follow'; ?>">
 <?php /* <meta name="robots" content="noindex"> */ ?>
 <meta name="generator" content="NetBeans IDE">
 <meta name="rating" content="General">

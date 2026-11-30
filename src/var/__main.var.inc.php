@@ -12,6 +12,9 @@
    #php #variables #includes #filemtime
 */
 
+/* // Entorno privado: /stage y /test no se indexan */
+include('entorno.privado.inc.php');
+
 /* // Secrets --------------------------------------------------------------- */
 include('domain.var.inc.php');
 include('secrets.var.inc.php');
