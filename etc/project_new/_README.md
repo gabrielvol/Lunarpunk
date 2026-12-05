@@ -10,6 +10,10 @@ Las traducciones se escriben directamente con `$l`, definido en
 `src/var/lang.var.inc.php`. Inglés usa `en_GB`; español es la alternativa.
 Se puede asignar `$l` antes de cargar las variables o usar `?l=en` / `?l=es`.
 Los nombres con `_` inicial siguen siendo plantillas pendientes de editar.
+Los enlaces definidos en `src/var/url.var.inc.php` conservan el idioma con
+`$lang_url`, antes de cualquier hash. Para agregar otro parámetro en HTML,
+usar `&amp;`, por ejemplo `<?php echo $url_contacto; ?>&amp;consulta=servicioA`.
+`$lang_class` conserva las clases del selector, como `lang_AR` y `lang_GB`.
 
 ```php
 <?php if($l == 'en_GB'): ?>

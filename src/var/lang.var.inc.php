@@ -30,5 +30,6 @@ if (!in_array($l, array_merge(array_values($lang_aliases), ['es_ES', 'es_UY', 'e
 $site_lang_locale           = $l;
 $site_lang_HTML_attr        = $site_lang_code . '-' . $site_lang_code_country; /* // REF [28] */
 $lang_url                  = '?l=' . rawurlencode($l);
+$lang_class                = 'lang_' . $site_lang_code_country;
 
 ?>

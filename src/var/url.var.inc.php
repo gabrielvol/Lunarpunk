@@ -43,32 +43,33 @@ $hash_main          = '#main';
    lista
 */
 
-$url_root           = $dir_env . '/';
-$url_index          = $dir_env . '/index.php';
-$url_home           = $dir_env . '/home.php';
-$url_contacto       = $dir_env . '/contacto.php';
-//$url_gracias        = $dir_env . '/gracias.php';
-//$url_construccion   = $dir_env . '/construccion.php';
-//$url_copyright      = $dir_env . '/legal/copyright.php';
+// Conservar el idioma en cada enlace; la consulta siempre va antes del hash.
+$url_root           = $dir_env . '/' . $lang_url;
+$url_index          = $dir_env . '/index.php' . $lang_url;
+$url_home           = $dir_env . '/home.php' . $lang_url;
+$url_contacto       = $dir_env . '/contacto.php' . $lang_url;
+//$url_gracias        = $dir_env . '/gracias.php' . $lang_url;
+//$url_construccion   = $dir_env . '/construccion.php' . $lang_url;
+//$url_copyright      = $dir_env . '/legal/copyright.php' . $lang_url;
 $url_logo           = $url_root;
 
-$url_iniciarSesion = $dir_env .'/login/index.php';
-$url_recuperarContrasena = $dir_env .'/login/recuperar-contrasena.php';
+$url_iniciarSesion = $dir_env . '/login/index.php' . $lang_url;
+$url_recuperarContrasena = $dir_env . '/login/recuperar-contrasena.php' . $lang_url;
 // 
-// $url_PAGINA         = $dir_env . '/pagina.php';
-// $url_PAGINA         = $dir_env . '/pagina.php';
+// $url_PAGINA         = $dir_env . '/pagina.php' . $lang_url;
+// $url_PAGINA         = $dir_env . '/pagina.php' . $lang_url;
 
-// $url_PAGEINT = $dir_env . '/URL';
+// $url_PAGEINT = $dir_env . '/URL' . $lang_url;
 
 
-$url_top_hs         = $dir_env . '/' . $hash_top;
-$url_main_hs        = $dir_env . '/' . $hash_main;
-//$url_inicio_hs      = $dir_env . '/' . $hash_inicio;
-//$url_contacto_hs    = $dir_env . '/' . $hash_contacto;
-// $url_SECCION_hs     = $dir_env . '/' . $hash_SECCION;
-// $url_SECCION_hs     = $dir_env . '/' . $hash_SECCION;
-// $url-SECCION-hs     = $dir_env . '/' . $hash-SECCION;
-// $url-SECCION-hs     = $dir_env . '/' . $hash-SECCION;
+$url_top_hs         = $url_root . $hash_top;
+$url_main_hs        = $url_root . $hash_main;
+//$url_inicio_hs      = $url_root . $hash_inicio;
+//$url_contacto_hs    = $url_root . $hash_contacto;
+// $url_SECCION_hs     = $url_root . $hash_SECCION;
+// $url_SECCION_hs     = $url_root . $hash_SECCION;
+// $url-SECCION-hs     = $url_root . $hash-SECCION;
+// $url-SECCION-hs     = $url_root . $hash-SECCION;
 
 $url_top_hs_HOME             = $url_home . $hash_top;
 $url_main_hs_HOME             = $url_home . $hash_main; 
@@ -79,36 +80,6 @@ $url_main_hs_HOME             = $url_home . $hash_main;
 // $url-SECCION-hs-PAGINA          = $url_PAGINA . $hash-SECCION;
 // $url-SECCION-hs-PAGINA          = $url_PAGINA . $hash-SECCION;
 
-/*___ urls con variable de idioma al final _
-    $url_root           = $dir_env . '/' . $lang_url;
-    $url_index          = $dir_env . '/index.php' . $lang_url;
-    //$url_home         = $dir_env . '/home.php' . $lang_url;
-    $url_contacto       = $dir_env . '/contacto.php' . $lang_url;
-    //$url_gracias        = $dir_env . '/gracias.php' . $lang_url;
-    //$url_construccion   = $dir_env . '/construccion.php' . $lang_url;
-    //$url_copyright      = $dir_env . '/legal/copyright.php' . $lang_url;
-    $url_logo           = $url_root;
-
-    // $url_PAGINA         = $dir_env . '/pagina.php' . $lang_url;
-    // $url_PAGINA         = $dir_env . '/pagina.php' . $lang_url;
-    // $url_PAGINA         = $dir_env . '/pagina.php' . $lang_url;
-*/    
-
-/*___ urls para hashes __________________
-    $url_main_hs        = $dir_env . '/' . $lang_url . $hash_main;
-    //$url_inicio_hs      = $dir_env . '/' . $lang_url . $hash_inicio;
-    //$url_contacto_hs    = $dir_env . '/' . $lang_url . $hash_contacto;
-    // $url_SECCION_hs     = $dir_env . '/' . $lang_url . $hash_SECCION;
-    // $url_SECCION_hs     = $dir_env . '/' . $lang_url . $hash_SECCION;
-    // $url_SECCION_hs     = $dir_env . '/' . $lang_url . $hash_SECCION;
-
-    $url_main_hs_HOME     = $url_home . $url_main_hs;
-    //$url_inicio_hs_HOME   = $url_home . $url_inicio_hs;
-    //$url_contacto_hs_HOME = $url_home . $url_contacto_hs;
-    // $url_PAGINA_hs_PAGINA_lang   = $url_PAGINA . $hash_PAGINA;
-    // $url_PAGINA_hs_PAGINA_lang   = $url_PAGINA . $hash_PAGINA;
-    // $url_PAGINA_hs_PAGINA_lang   = $url_PAGINA . $hash_PAGINA;
-*/   
     
     
 /* // url subdomain // REF [54] --------------------------------------------- *
@@ -182,8 +153,11 @@ $href_main_hs_HOME       = 'href="' . $url_main_hs_HOME . '"';
 // $href_SECCION_hs_PAGINA      = 'href="' . $url_SECCION_hs_PAGINA . '"';
 // $href_SECCION_hs_PAGINA      = 'href="' . $url_SECCION_hs_PAGINA . '"';
 
-$href_home_noLink          = ($nav_pageCurrent_int == 'page_index_index') ? $href_index : $href_top_hs_HOME;
-$href_contacto_noLink      = ($nav_pageCurrent_int == 'page_index_index') ? $href_contacto_hs : $href_contacto_hs_HOME;
+$href_home_noLink          = (($nav_pageCurrent_int ?? '') == 'page_index_index') ? $href_index : $href_top_hs_HOME;
+// Si la plantilla no configura hashes de contacto, usar la página de contacto.
+$href_contacto_noLink      = (($nav_pageCurrent_int ?? '') == 'page_index_index')
+    ? ($href_contacto_hs ?? $href_contacto)
+    : ($href_contacto_hs_HOME ?? $href_contacto);
 //$href_contacto_noLink      = ($nav_pageCurrent == 'page_PAGINA') ? $href_contacto_hs : $href_contacto_hs_PAGINA;
 
 // $href_PAGINA_noLink         = ($page_int == 1) ? $href_SECCION_hs_PAGINA : $href_SECCION_hs;

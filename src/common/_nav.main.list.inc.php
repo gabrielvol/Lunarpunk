@@ -27,7 +27,7 @@
 </li>
 
 <li class="nav_item_PAGEINT"> <?php // REF [45] ?>
-    <a href="<?php echo $url_contacto; ?>?consulta=servicioA" lang="<?php echo $site_lang_HTML_attr; ?>">
+    <a href="<?php echo $url_contacto; ?>&amp;consulta=servicioA" lang="<?php echo $site_lang_HTML_attr; ?>">
         Quiero el servicio A
     </a>
 </li>
