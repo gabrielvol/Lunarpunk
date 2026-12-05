@@ -48,9 +48,9 @@ $url_root           = $dir_env . '/' . $lang_url;
 $url_index          = $dir_env . '/index.php' . $lang_url;
 $url_home           = $dir_env . '/home.php' . $lang_url;
 $url_contacto       = $dir_env . '/contacto.php' . $lang_url;
-//$url_gracias        = $dir_env . '/gracias.php' . $lang_url;
-//$url_construccion   = $dir_env . '/construccion.php' . $lang_url;
-//$url_copyright      = $dir_env . '/legal/copyright.php' . $lang_url;
+$url_gracias        = $dir_env . '/gracias.php' . $lang_url;
+$url_construccion   = $dir_env . '/construccion.php' . $lang_url;
+$url_copyright      = $dir_env . '/legal/copyright.php' . $lang_url;
 $url_logo           = $url_root;
 
 $url_iniciarSesion = $dir_env . '/login/index.php' . $lang_url;
@@ -103,9 +103,9 @@ $url_contacto_full      = $url_wip . $url_contacto;
 $url_iniciarSesion_full = $url_main . $url_iniciarSesion;
 $url_recuperarContrasena_full = $url_main . $url_recuperarContrasena;
 
-//$url_gracias_full       = $url_wip . $url_gracias;
-//$url_construccion_full  = $url_wip . $url_construccion;
-//$url_copyright_full     = $url_wip . $url_copyright;
+$url_gracias_full       = $url_wip . $url_gracias;
+$url_construccion_full  = $url_wip . $url_construccion;
+$url_copyright_full     = $url_wip . $url_copyright;
  
 // $url_PAGINA_full         = $url_wip . $url_PAGINA;
 // $url_PAGINA_full         = $url_wip . $url_PAGINA;

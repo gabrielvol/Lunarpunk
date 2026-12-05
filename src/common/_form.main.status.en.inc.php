@@ -28,7 +28,7 @@ $form_status_error_global__mainForm        = $form_status_error_globalA__mainFor
 
 /* // Captcha Status -------------------------------------------------------- */
 $form_status_captcha_ini__mainForm                    = '<p class="form_status form_status_captcha">Captcha validation has not started</p>';
-$form_status_captcha_ok_tokenConseguido__mainForm         = '<p class="form_status form_status_captcha">Token Conseguido: </p>';
+$form_status_captcha_ok_tokenConseguido__mainForm         = '<p class="form_status form_status_captcha">Token obtained: </p>';
 $form_status_captcha_ok_successTrue__mainForm         = '<p class="form_status form_status_captcha">Captcha: success true!</p>';
 $form_status_ok_validation__mainForm                  = '<p class="form_status form_status_captcha">Form validation OK, now send script starts</p>';
 $form_status_captcha_error_lowScore__mainForm         = '<p class="form_status form_status_captcha">Captcha: Error, score lower than 0.5</p>';
@@ -78,7 +78,7 @@ $form_validation_msg_data_asunto__mainForm          = 'Please, complete the subj
 $form_validation_msg_data_username__mainForm        = 'Please, complete your username.';
 $form_validation_msg_data_password__mainForm        = 'Please, enter your password.';
    
-$form_validation_msg_data_area__mainForm            = 'Please, choose a contact departmet.';        
+$form_validation_msg_data_area__mainForm            = 'Please, choose a contact department.';
 $form_validation_msg_data_newsletter__mainForm      = 'Please, choose an option.';
 $form_validation_msg_data_mensaje__mainForm         = 'Please, complete your message.';
 

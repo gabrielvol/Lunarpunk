@@ -29,6 +29,7 @@ $_SERVER = [
     'HTTPS' => 'on',
     'REQUEST_METHOD' => $_POST ? 'POST' : 'GET',
     'REMOTE_ADDR' => '127.0.0.1',
+    'REQUEST_URI' => $request['uri'] ?? (str_replace('\\', '/', substr($page, strlen($documentRoot))) . ($_GET ? '?' . http_build_query($_GET) : '')),
 ];
 if (isset($request['locale'])) $l = $request['locale'];
 set_include_path(dirname($page) . PATH_SEPARATOR . $documentRoot . ($request['environment'] ?? '') . '/common');
@@ -43,6 +44,7 @@ try {
     echo json_encode([
         'html' => $html,
         'locale' => $l,
+        'contentLocale' => $site_lang_locale,
         'bootstrapLocale' => $fixture_bootstrap_locale,
         'heading' => $page_heading_id ?? null,
         'includes' => array_map(static function ($file) { return str_replace('\\', '/', $file); }, get_included_files()),

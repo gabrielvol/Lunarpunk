@@ -39,9 +39,9 @@ $page_noTrack           = (!empty($dir_env)) ? 1 : 0;
    Los archivos data.PAGEINT tambien deben ser cargados en `[/src/var/main.var.inc.php]` */
 // include('data.PAGEINT.var.inc.php');
 
-include_once(__DIR__ . '/lang.var.inc.php');
+include(__DIR__ . '/lang.var.inc.php');
     
-if($l == 'en_GB'):
+if($site_lang_translation === 'en_GB'):
     $PAGEINT_title_PAGEID    = 'TituloPageID_GB';
 /*
     $PAGEINT_title_PAGEID    = 'TituloPageID_GB';

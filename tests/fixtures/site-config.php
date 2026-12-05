@@ -23,7 +23,7 @@ $href_nuestraHistoria = $href_PAGEINT;
 $nav_main_item_PAGEINT = $nav_main_item_PAGEID = 'Example';
 $nav_main_item_nosotros = $nav_main_item_nosotros_home = 'About';
 $nav_main_item_historia_home = $nav_main_item_comienzos = $nav_main_item_nuestraHistoria = 'History';
-$page_title_home_PAGEINT = $l === 'en_GB' ? 'Example' : 'Ejemplo';
+$page_title_home_PAGEINT = $site_lang_translation === 'en_GB' ? 'Example' : 'Ejemplo';
 
 // The starter footer expects a project-specific telephone identifier.
 $site_tel_XXXX_call_href = 'href="tel:+541100000000"';

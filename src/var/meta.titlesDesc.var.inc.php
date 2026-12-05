@@ -29,7 +29,7 @@
 */
 
 /* // en_GB ----------------------------------------------------------------- */
-if($l == 'en_GB'):
+if($site_lang_translation === 'en_GB'):
     $site_name_full         = 'SiteNameFull';
     $site_name_title        = 'SiteNameTitle';
     $site_name_form        = 'SiteNameShort'; // . $country_suffix;
@@ -50,6 +50,9 @@ if($l == 'en_GB'):
     
     $page_title_home_contacto   = 'Contact';    
     $page_title_home_gracias    = 'Thank You';
+    $page_title_home_construccion = 'Site under construction';
+    $page_title_home_login = 'Account';
+    $page_message_gracias = 'Thank you. Your message has been successfully delivered.';
     $page_title_home_copyright  = 'License';  
 
 // $page_title_home_PAGEINT = 'TituloEnIngles';  
@@ -95,6 +98,9 @@ else:
     
     $page_title_home_contacto   = 'Contacto';    
     $page_title_home_gracias    = 'Gracias';
+    $page_title_home_construccion = 'Sitio en construcci&oacute;n';
+    $page_title_home_login = 'Cuenta';
+    $page_message_gracias = 'Gracias. Su mensaje fue enviado correctamente.';
     $page_title_home_copyright  = 'Licencia'; 
     
 // $page_title_home_PAGEINT = 'TituloEnCastellano';  
@@ -103,7 +109,7 @@ else:
 // $page_title_redirect  = 'redirect';
     
 /*___ Nav Main items ____________________*/    
-    $nav_main_item_home         = 'Home';
+    $nav_main_item_home         = 'Inicio';
     $nav_main_item_contacto     = $page_title_home_contacto; 
     
 // $nav_main_item_PAGEINT = $page_title_home_PAGEINT;

@@ -1,6 +1,6 @@
 <?php if($dir_env !== ''): ?><div id="dev_window_width"></div><?php endif; /* // REF [48] Dev window width */ ?>
 
-<a lang="<?php echo $site_lang_HTML_attr; ?>" href="#main" id="go-main-content"><?php if($l == 'en_GB'): ?>
+<a lang="<?php echo $site_lang_HTML_attr; ?>" href="#main" id="go-main-content"><?php if($site_lang_translation === 'en_GB'): ?>
     Go to main content
 <?php
 /* elseif($l == 'zh_CN'): ?>

@@ -63,16 +63,13 @@
 <link rel="index" href="<?php echo $url_canonical; ?>">
 
 <?php /* Copyright */ ?>
-<link rel="license" href="<?php echo $dir_env; ?>/legal/copyright.php">
+<link rel="license" href="<?php echo htmlspecialchars($url_copyright, ENT_QUOTES, 'UTF-8'); ?>">
 
-<?php /* Idiomas */ ?>
-<link rel="alternate" href="<?php echo $url_main; ?>/?l=es_AR" hreflang="es">
-<link rel="alternate" href="<?php echo $url_main; ?>/?l=es_ES" hreflang="es">
-<link rel="alternate" href="<?php echo $url_main; ?>/?l=es_UY" hreflang="es">
-<link rel="alternate" href="<?php echo $url_main; ?>/?l=en_GB" hreflang="en">
-<link rel="alternate" href="<?php echo $url_main; ?>/?l=de_DE" hreflang="de">
-<link rel="alternate" href="<?php echo $url_main; ?>/?l=fr_FR" hreflang="fr">
-<link rel="alternate" href="<?php echo $url_main; ?>/?l=pt_BR" hreflang="pt">
+<?php /* Only advertise content languages actually provided by these templates. */
+$lang_page_url = $url_main . ($_SERVER['REQUEST_URI'] ?? ($dir_env . '/'));
+foreach ($lang_available_locales as $lang_alternate_locale): ?>
+<link rel="alternate" href="<?php echo htmlspecialchars(site_language_url($lang_page_url, $lang_alternate_locale), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>" hreflang="<?php echo str_replace('_', '-', $lang_alternate_locale); ?>">
+<?php endforeach; ?>
 
 <?php /*
 Prefetching, preloading, prebrowsing. More info: https://css-tricks.com/prefetching-preloading-prebrowsing/

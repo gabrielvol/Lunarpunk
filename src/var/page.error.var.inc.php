@@ -19,6 +19,7 @@ $nav_pageCurrent_int    = '';
     
 $page_construccion      = 0;
 
+$page_redirect = 0;
 $has_form               = 0; /* // REF [36] Form variables */
 
 /* // Form identifier Global ------------------------------------------------ *

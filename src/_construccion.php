@@ -75,8 +75,8 @@
         <?php if($page_redirect): include ($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/common/page.redirect.p.inc.php'); else: /* // REF [53*] Page redirect */ ?>
         
             <div class="container container_construccion">
-                <h1 lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($l == 'en_GB'): ?>Site under construction<?php else: ?>Sitio en construcci&oacute;n<?php endif; ?></h1>
-                <p lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($l == 'en_GB'): ?>Sorry for the inconvenience, this page will be available soon<?php else: ?>Disculpe las molestias, muy pronto podr&aacute; ver el contenido de esta p&aacute;gina<?php endif; ?>.</p>
+                <h1 lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($site_lang_translation === 'en_GB'): ?>Site under construction<?php else: ?>Sitio en construcci&oacute;n<?php endif; ?></h1>
+                <p lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($site_lang_translation === 'en_GB'): ?>Sorry for the inconvenience, this page will be available soon<?php else: ?>Disculpe las molestias, muy pronto podr&aacute; ver el contenido de esta p&aacute;gina<?php endif; ?>.</p>
                 <?php include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/common/page.error.p.inc.php'); ?>
             </div>
             

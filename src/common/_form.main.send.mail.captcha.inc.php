@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/form.values.inc.php';
-if($l == 'en_GB'):
+if($site_lang_translation === 'en_GB'):
     $form_status_close_label__mainForm = 'Close';
 else:
     $form_status_close_label__mainForm = 'Cerrar';

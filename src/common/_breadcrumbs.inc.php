@@ -1,15 +1,15 @@
 <nav class="breadcrumbs">
     <ul class="unstyled clearfix">
-        <li lang="<?php echo $site_lang_HTML_attr; ?>">Productos</li>
+        <li lang="<?php echo $site_lang_HTML_attr; ?>"><?php echo $site_lang_translation === 'en_GB' ? 'Products' : 'Productos'; ?></li>
         <?php        if($nav_itemCurrent_intA == 1100): ?>
-        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/lamparas/">Lámparas</a></li>
+        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/lamparas/<?php echo $lang_url; ?>"><?php echo $site_lang_translation === 'en_GB' ? 'Lamps' : 'Lámparas'; ?></a></li>
 
         <?php endif; if($nav_itemCurrent_intB == 1110): ?>
-        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/lamparas/halogenas/">Lámparas Halógenas</a></li>
+        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/lamparas/halogenas/<?php echo $lang_url; ?>"><?php echo $site_lang_translation === 'en_GB' ? 'Halogen Lamps' : 'Lámparas Halógenas'; ?></a></li>
         <?php endif; if($nav_itemCurrent_intB == 1120): ?>
-        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/lamparas/led/">Lámparas Led</a></li>
+        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/lamparas/led/<?php echo $lang_url; ?>"><?php echo $site_lang_translation === 'en_GB' ? 'LED Lamps' : 'Lámparas Led'; ?></a></li>
         <?php endif; if($nav_itemCurrent_intB == 1130): ?>
-        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/lamparas/led-alta-potencia/">Lámparas Led Alta Potencia</a></li>
+        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/lamparas/led-alta-potencia/<?php echo $lang_url; ?>"><?php echo $site_lang_translation === 'en_GB' ? 'High-power LED Lamps' : 'Lámparas Led Alta Potencia'; ?></a></li>
 
         <?php endif; if($nav_itemCurrent_intC == 1111): ?>
         <li lang="<?php echo $site_lang_HTML_attr; ?>" class="item">HA55</li>
@@ -33,12 +33,12 @@
         <li lang="<?php echo $site_lang_HTML_attr; ?>" class="item">TALBH3-20</li>    
 
         <?php endif; if($nav_itemCurrent_intA == 1200): ?>
-        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/plafones/">Plafones</a></li>
+        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/plafones/<?php echo $lang_url; ?>"><?php echo $site_lang_translation === 'en_GB' ? 'Ceiling Lights' : 'Plafones'; ?></a></li>
 
         <?php endif; if($nav_itemCurrent_intB == 1210): ?>
-        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/plafones/de-embutir/">De Embutir</a></li>
+        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/plafones/de-embutir/<?php echo $lang_url; ?>"><?php echo $site_lang_translation === 'en_GB' ? 'Recessed' : 'De Embutir'; ?></a></li>
         <?php endif; if($nav_itemCurrent_intB == 1220): ?>
-        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/plafones/de-aplicar/">De Aplicar</a></li>
+        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/plafones/de-aplicar/<?php echo $lang_url; ?>"><?php echo $site_lang_translation === 'en_GB' ? 'Surface Mounted' : 'De Aplicar'; ?></a></li>
 
         <?php endif; if($nav_itemCurrent_intC == 1211): ?>
         <li lang="<?php echo $site_lang_HTML_attr; ?>" class="item">TALPT1-24S / TALPT1-24R</li>
@@ -59,7 +59,7 @@
         <li lang="<?php echo $site_lang_HTML_attr; ?>" class="item">TALPI1-6S / TALPI1-6R</li> 
 
         <?php endif; if($nav_itemCurrent_intA == 1300): ?>
-        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/tubos-led/">Tubos Led</a></li>   
+        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/tubos-led/<?php echo $lang_url; ?>"><?php echo $site_lang_translation === 'en_GB' ? 'LED Tubes' : 'Tubos Led'; ?></a></li>
 
         <?php endif; if($nav_itemCurrent_intC == 1301): ?>
         <li lang="<?php echo $site_lang_HTML_attr; ?>" class="item">TL600</li>
@@ -67,7 +67,7 @@
         <li lang="<?php echo $site_lang_HTML_attr; ?>" class="item">TL1200</li>    
 
         <?php endif; if($nav_itemCurrent_intA == 1400): ?>
-        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/listones-tubos-led/">Listones para Tubos Led</a></li>   
+        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/listones-tubos-led/<?php echo $lang_url; ?>"><?php echo $site_lang_translation === 'en_GB' ? 'LED Tube Battens' : 'Listones para Tubos Led'; ?></a></li>
 
         <?php endif; if($nav_itemCurrent_intC == 1401): ?>
         <li lang="<?php echo $site_lang_HTML_attr; ?>" class="item">LL600</li>
@@ -75,7 +75,7 @@
         <li lang="<?php echo $site_lang_HTML_attr; ?>" class="item">LL1200</li>
 
         <?php endif; if($nav_itemCurrent_intA == 1500): ?>
-        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/listones-tubos-fluorescentes/">Listones para Tubos Fluorescentes</a></li>
+        <li lang="<?php echo $site_lang_HTML_attr; ?>" class="cat"><a href="<?php echo $dir_env; ?>/productos/listones-tubos-fluorescentes/<?php echo $lang_url; ?>"><?php echo $site_lang_translation === 'en_GB' ? 'Fluorescent Tube Battens' : 'Listones para Tubos Fluorescentes'; ?></a></li>
 
         <?php endif; if($nav_itemCurrent_intC == 1501): ?>
         <li lang="<?php echo $site_lang_HTML_attr; ?>" class="item">LFC120</li>

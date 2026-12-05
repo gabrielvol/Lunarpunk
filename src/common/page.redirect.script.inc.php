@@ -7,7 +7,7 @@
 */
 ?>
 
-<meta http-equiv="refresh" content="0; url=<?php echo $page_redirect_url; ?>">
+<meta http-equiv="refresh" content="0; url=<?php echo htmlspecialchars($page_redirect_url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>">
 <script type="text/javascript">
-    window.location.href = "<?php echo $page_redirect_url; ?>";
+    window.location.href = <?php echo json_encode($page_redirect_url, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE); ?>;
 </script>

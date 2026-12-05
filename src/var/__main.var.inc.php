@@ -12,7 +12,8 @@
    #php #variables #includes #filemtime
 */
 
-include_once(__DIR__ . '/lang.var.inc.php');
+// Refresh derived values if the page set $l after its early initialization.
+include(__DIR__ . '/lang.var.inc.php');
 
 /* // Entorno privado: /stage y /test no se indexan */
 include('entorno.privado.inc.php');

@@ -5,30 +5,39 @@ php -n tests/translations.test.php
 php -n tests/pages.test.php
 ```
 
-The translation suite retains its fragment checks. The page suite renders real
-index, home, contact, subdomain redirect, and configured internal-page templates
-in fresh PHP processes. PHP warnings and notices fail the request. It covers
-English, Spanish, the existing Spanish fallback for other locales, canonical
-regional selectors, explicit locale precedence, and production, `/stage`, and
-`/test` prefixes. It also verifies language initialization in the entry point before page variables and configuration,
-page variables before the main loader, and contact-form configuration before the
-head renders.
+The translation suite checks fragments, URL helpers, locale refreshes, compact
+selectors, and breadcrumbs. The page suite renders index, home, contact, subdomain
+redirect, internal, legal, thank-you, construction, both login pages, and every
+error-page template in fresh PHP processes. PHP warnings and notices fail the
+request. The full matrix covers `en_GB`, `en_US`, `es_AR`, and the `pt_BR` Spanish
+fallback across production, `/stage`, and `/test`; additional cases cover the
+regional and Chinese selectors. It verifies language initialization before page
+configuration, Open Graph initialization before the head, and form configuration
+before form assets. Head alternates and selector links retain the current page,
+environment, and other query parameters. License links and breadcrumbs retain
+the selected locale. English pages are checked for known untranslated copy.
 
 Fixtures are created under a unique system temporary directory and removed in a
 `finally` block. They copy PHP templates, materialize the starter underscore names,
 provide explicit missing site configuration, and create placeholder asset files.
 They enable the existing language selector and search form in full-page output.
-The internal-page fixture enables the documented page-variable include. No
-production configuration or source files are rewritten. `_form.var.data.php` is a
+The internal-page fixture enables the documented page-variable include. Login
+configuration and inert login-form fragments stand in for project-specific files
+absent from this starter; authentication and recovery services are not exercised.
+Override fixtures set `$l` after entry-point initialization to verify the main
+loader and localized page-variable loader refresh derived values. No production
+configuration or source files are rewritten. `_form.var.data.php` is a
 code-storage reference, is not executed, and is excluded from these fixtures and
 runtime lint checks.
 
 Form coverage includes missing and nested-array fields, quotes and HTML payloads,
-invalid UTF-8, leading textarea newlines, zero values, datalist text, all select types, each localized radio
-value, checkboxes, both textarea alternatives, and foreign province text. The
+invalid UTF-8, leading textarea newlines, zero values, datalist text, all select
+types, each localized radio value, checkboxes, both textarea alternatives, and
+foreign province text. The
 fixture activates the existing non-CAPTCHA mail and PHPMailer senders only for
-failed name validation, with inert PHPMailer dependency fixtures. Each child process disables `mail`, socket connections, and URL
-streams; no email or CAPTCHA request is sent. ICU data is simulated to cover
+failed name validation, with inert PHPMailer dependency fixtures. Each child
+process disables `mail`, socket connections, and URL streams; no email or CAPTCHA
+request is sent. ICU data is simulated to cover
 available and missing region data, while ordinary requests run without `intl`.
 
 Remaining limitations:
@@ -46,8 +55,32 @@ Remaining limitations:
   controls on failed submissions.
 - A bare checkout still needs site configuration and starter-template activation.
   Fixtures supply those gaps explicitly; these tests do not claim that every
-  unconfigured starter page is deployable. Other page families, including login
-  and error-page metadata bootstrap, are outside this full-page matrix.
-- Existing translation semantics remain: only `en_GB` selects English copy;
-  other supported locales retain the Spanish fallback. Changing a selector to
-  `en_US` does not introduce new English translations.
+  unconfigured starter page is deployable.
+
+Language behavior:
+
+- `$l` is the normalized selected locale, retained in URLs and selector state.
+  `$site_lang_translation` chooses the available English (`en_GB`) or Spanish
+  (`es_AR`) copy. Both `en_GB` and `en_US` use English; the Spanish regional locales
+  use Spanish. Other selector choices retain Spanish as their explicit fallback.
+- `$site_lang_locale` and `$site_lang_HTML_attr` describe the rendered content.
+  An untranslated `zh_CN` selection, for example, retains `?l=zh_CN` while using
+  `es_AR` / `es-AR` metadata. Its selector label announces the Spanish fallback.
+  Only the five English and Spanish regional locales are advertised as alternate
+  translations, each with its own regional `hreflang`.
+- Set `$l` before the early include when possible. The main loader and the
+  localized page-variable template refresh language state if a page overrides
+  `$l` later. Custom page-variable files that read derived language values before
+  the main loader should refresh them first:
+
+  ```php
+  $l = 'en_US';
+  include __DIR__ . '/var/lang.var.inc.php';
+  // Use $site_lang_translation for copy and $l for selector state / URLs.
+  ```
+
+  Use `include`, not `include_once`, for an explicit refresh. Nested page files
+  should use `dirname(__DIR__)` for the site-root path. Helpers are loaded with
+  `require_once`, so refreshing the variables does not redefine functions.
+- The removed `src/locale/` catalogs are not required. Translation copy lives in
+  the PHP templates; the unused Portuguese status template has also been removed.

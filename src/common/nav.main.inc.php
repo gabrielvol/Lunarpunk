@@ -1,9 +1,9 @@
-<nav id="nav" class="nav_main" aria-label="<?php if($l == 'en_GB'): ?>Site main menu.<?php else: ?>Men&uacute; principal del sitio.<?php endif; ?>" lang="<?php echo $site_lang_HTML_attr; ?>">
+<nav id="nav" class="nav_main" aria-label="<?php if($site_lang_translation === 'en_GB'): ?>Site main menu.<?php else: ?>Men&uacute; principal del sitio.<?php endif; ?>" lang="<?php echo $site_lang_HTML_attr; ?>">
     
     <button type="button" class="button_hamb button_hamb_open" aria-pressed="false" lang="<?php echo $site_lang_HTML_attr; ?>">
-        <span class="visuallyHidden" lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($l == 'en_GB'): ?>Open<?php else: ?>Abrir<?php endif; ?></span> <?php if($l == 'en_GB'): ?>Menu<?php else: ?>Men&uacute;<?php endif; ?></button>
+        <span class="visuallyHidden" lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($site_lang_translation === 'en_GB'): ?>Open<?php else: ?>Abrir<?php endif; ?></span> <?php if($site_lang_translation === 'en_GB'): ?>Menu<?php else: ?>Men&uacute;<?php endif; ?></button>
     
-    <button type="button" class="button_hamb button_hamb_close" aria-pressed="false" lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($l == 'en_GB'): ?>Close<?php else: ?>Cerrar<?php endif; ?> <span class="visuallyHidden" lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($l == 'en_GB'): ?>Menu<?php else: ?>Men&uacute;<?php endif; ?></span>
+    <button type="button" class="button_hamb button_hamb_close" aria-pressed="false" lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($site_lang_translation === 'en_GB'): ?>Close<?php else: ?>Cerrar<?php endif; ?> <span class="visuallyHidden" lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($site_lang_translation === 'en_GB'): ?>Menu<?php else: ?>Men&uacute;<?php endif; ?></span>
     </button>
     
     <?php
@@ -28,7 +28,7 @@
     
     <?php
         // REF [06] `[/src/var/act/nav.act.inc.php]`
-        if($l == 'en_GB'):
+        if($site_lang_translation === 'en_GB'):
             $nav_main_back_label = 'Site main menu';
         else:
             $nav_main_back_label = 'Men&uacute; principal del sitio';
@@ -47,7 +47,7 @@
                 include('nav.main.list.inc.php');
                 
                 /* // REF [37]
-                if($l == 'en_GB'):
+                if($site_lang_translation === 'en_GB'):
                 include ('nav.lang.item.sq.es.inc.php');
 
                 endif; if($l == 'es_AR'):

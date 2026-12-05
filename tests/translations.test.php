@@ -7,6 +7,7 @@ set_error_handler(static function ($severity, $message, $file, $line) {
 
 $root = dirname(__DIR__);
 require_once $root . '/src/common/form.values.inc.php';
+require_once $root . '/src/var/language.helpers.inc.php';
 $checks = 0;
 function check($condition, $message) {
     global $checks;
@@ -17,9 +18,8 @@ function check($condition, $message) {
 function renderMarkup($markup, $locale, $variables = []) {
     global $root;
     $markup = str_replace("__DIR__ . '/form.values.inc.php'", var_export($root . '/src/common/form.values.inc.php', true), $markup);
-    $scope = array_merge([
+    $scope = array_merge(site_language_state($locale), [
         'l' => $locale,
-        'site_lang_HTML_attr' => str_replace('_', '-', $locale),
         'dir_env' => '',
         'hash_body' => '#body',
         'href_root' => 'href="/"',
@@ -69,6 +69,17 @@ check(languageState(['l' => 'en_GB'])[0] === 'en_GB', 'Full locale query');
 check(languageState(['l' => 'es'], 'en_GB')[0] === 'en_GB', 'Explicit $l takes priority');
 check(languageState(['l' => 'invalid'])[0] === 'es_AR', 'Unknown locale fallback');
 check(languageState(['l' => ['en_GB']])[0] === 'es_AR', 'Array query fallback');
+check(languageState(['l' => 'en_US']) === ['en_US', 'en-US', '?l=en_US'], 'US English uses English metadata');
+check(languageState(['l' => 'zh_CN']) === ['zh_CN', 'es-AR', '?l=zh_CN'], 'Untranslated selection describes Spanish content');
+$refreshed = (static function ($directory) {
+    $l = 'en_GB';
+    include $directory . '/lang.var.inc.php';
+    $l = 'es_UY';
+    include $directory . '/lang.var.inc.php';
+    return [$l, $site_lang_locale, $site_lang_translation, $site_lang_HTML_attr, $lang_url, $lang_class];
+})($root . '/src/var');
+check($refreshed === ['es_UY', 'es_UY', 'es_AR', 'es-UY', '?l=es_UY', 'lang_UY'], 'Explicit override refreshes every derived language value');
+check(site_language_url('/test/contacto.php?consulta=A%26B&l=en#message', 'es_ES') === '/test/contacto.php?consulta=A%26B&l=es_ES#message', 'URL locale replacement retains environment, query and fragment');
 
 // Load the actual language and URL variables together, without template stubs.
 function navigationState($query, $environment, $currentPage) {
@@ -128,10 +139,11 @@ foreach (['' => 'page_index_index', '/stage' => 'page_contacto', '/test' => 'pag
 
 $_POST['data_busqueda__searchForm'] = '';
 
-foreach (['en_GB', 'es_AR', 'pt_BR'] as $locale) {
-    $english = $locale === 'en_GB';
+foreach (['en_GB', 'en_US', 'es_AR', 'es_ES', 'es_UY', 'pt_BR', 'zh_CN'] as $locale) {
+    $english = in_array($locale, ['en_GB', 'en_US'], true);
     $state = (static function ($directory, $value) {
         $l = $value;
+        include $directory . '/lang.var.inc.php';
         include $directory . '/meta.titlesDesc.var.inc.php';
         include $directory . '/_address.var.inc.php';
         $nav_pageCurrent_id = 'page_PAGEINT_ID';
@@ -179,6 +191,20 @@ foreach (['en_GB', 'es_AR', 'pt_BR'] as $locale) {
     check(str_contains($html, '<select'), 'Gender select renders: ' . $locale);
     check((bool) preg_match('~value="Femenino"\s+selected~', $html), 'Submitted gender value stays unchanged');
     check(str_contains($html, $english ? 'Female' : 'Femenino'), 'Localized gender label: ' . $locale);
+    $breadcrumbs = renderMarkup(file_get_contents($root . '/src/common/_breadcrumbs.inc.php'), $locale, [
+        'dir_env' => '/test', 'lang_url' => '?l=' . $locale,
+        'nav_itemCurrent_intA' => 1100, 'nav_itemCurrent_intB' => 1110, 'nav_itemCurrent_intC' => 1111,
+    ]);
+    check(str_contains($breadcrumbs, $english ? 'Products' : 'Productos'), 'Breadcrumb translation');
+    preg_match_all('~href="([^"]+)"~', $breadcrumbs, $breadcrumbLinks);
+    check(count($breadcrumbLinks[1]) === 2, 'Configured breadcrumb trail renders');
+    foreach ($breadcrumbLinks[1] as $href) {
+        check(str_starts_with($href, '/test/') && str_ends_with($href, '?l=' . $locale), 'Breadcrumb retains environment and locale');
+    }
+    foreach (['_nav.lang.item.sq.es.inc.php' => 'es_AR', '_nav.lang.item.sq.en.inc.php' => 'en_GB'] as $file => $target) {
+        $compactSelector = renderMarkup(file_get_contents($root . '/src/common/' . $file), $locale, ['dir_env' => '/stage']);
+        check(str_contains($compactSelector, '/stage/?l=' . $target), 'Compact selector uses a canonical locale');
+    }
 
     // Render only popup assignments, without running captcha or sending email.
     $mail = file_get_contents($root . '/src/common/_form.main.send.mail.captcha.inc.php');

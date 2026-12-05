@@ -16,4 +16,4 @@ include('button.whatsApp.inc.php');
  * 
  */ ?>
 
-<a href="<?php echo $site_tel_XXXX_whatsApp_chatOpen; ?>" class="button_whatsApp_anchor" role="button" aria-pressed="false"><span class="button_whatsApp_nFormatted"><?php echo $site_tel_XXXX_whatsApp_formatted; ?></span><span class="button_whatsApp_msg visuallyHidden">Abrir un chat.</span></a>
+<a href="<?php echo $site_tel_XXXX_whatsApp_chatOpen; ?>" class="button_whatsApp_anchor" role="button" aria-pressed="false"><span class="button_whatsApp_nFormatted"><?php echo $site_tel_XXXX_whatsApp_formatted; ?></span><span class="button_whatsApp_msg visuallyHidden"><?php echo $site_lang_translation === 'en_GB' ? 'Open a chat.' : 'Abrir un chat.'; ?></span></a>

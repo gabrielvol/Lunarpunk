@@ -5,6 +5,7 @@ set_error_handler(static function ($severity, $message, $file, $line) {
     throw new ErrorException($message, 0, $severity, $file, $line);
 });
 $root = dirname(__DIR__);
+require_once $root . '/src/var/language.helpers.inc.php';
 $checks = 0;
 function check($condition, $message) {
     global $checks;
@@ -65,6 +66,34 @@ function includedBefore($files, $first, $second) {
     $secondPosition = strpos($files, $second);
     return $firstPosition !== false && $secondPosition !== false && $firstPosition < $secondPosition;
 }
+function checkLanguageLinks($html, $page, $environment, $locale) {
+    $state = site_language_state($locale);
+    check(str_contains($html, '<html lang="' . $state['site_lang_HTML_attr'] . '">'), 'Document describes rendered language');
+    check(str_contains($html, 'property="og:locale" content="' . $state['site_lang_locale'] . '"'), 'Open Graph describes rendered language');
+    preg_match_all('~<link rel="alternate" href="([^"]+)" hreflang="([^"]+)">~', $html, $alternates, PREG_SET_ORDER);
+    check(count($alternates) === count($state['lang_available_locales']), 'Only available translations advertised');
+    $seen = [];
+    foreach ($alternates as $alternate) {
+        $url = html_entity_decode($alternate[1], ENT_QUOTES, 'UTF-8');
+        parse_str(parse_url($url, PHP_URL_QUERY) ?? '', $query);
+        check(parse_url($url, PHP_URL_PATH) === $environment . '/' . $page, 'Alternate retains page and environment');
+        check(isset($query['l']) && in_array($query['l'], $state['lang_available_locales'], true), 'Alternate uses canonical available locale');
+        check($alternate[2] === str_replace('_', '-', $query['l']), 'Alternate has regional hreflang');
+        $seen[] = $alternate[2];
+    }
+    check(count(array_unique($seen)) === count($seen), 'No duplicate alternate language tags');
+    $license = htmlspecialchars($environment . '/legal/copyright.php?l=' . $locale, ENT_QUOTES, 'UTF-8');
+    check(str_contains($html, 'rel="license" href="' . $license . '"'), 'Head license retains language and environment');
+    check(str_contains($html, 'href="' . $license . '" class="displayBlock"'), 'Footer license retains language and environment');
+    check(substr_count($html, '/img/flag_zh.svg') === 1, 'Exactly one Chinese selector entry');
+    check(substr_count($html, 'aria-current="true"') === 1, 'Exactly one selected locale');
+    if ($state['site_lang_translation'] === 'en_GB') {
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES, 'UTF-8');
+        foreach (['Quiero el servicio A', 'Cantidad de integrantes', 'Acepto los términos y condiciones', 'Si la página no se redirige', 'El contenido de este sitio', 'La lista incluye sugerencias', 'Ciudad, Provincia', 'Abrir un chat'] as $spanish) {
+            check(!str_contains($text, $spanish), 'No untranslated English-page copy: ' . $spanish);
+        }
+    }
+}
 
 $temporary = sys_get_temp_dir() . '/frameworkgv-pages-' . bin2hex(random_bytes(8));
 mkdir($temporary, 0700);
@@ -86,6 +115,10 @@ try {
             }
         }
         writeFixture($destination . '/var/secrets.var.inc.php', file_get_contents(__DIR__ . '/fixtures/site-config.php'));
+        writeFixture($destination . '/var/page.login.var.inc.php', file_get_contents(__DIR__ . '/fixtures/login-config.php'));
+        foreach (['iniciarSesion', 'recuperarContrasena'] as $loginForm) {
+            writeFixture($destination . '/common/form.login.' . $loginForm . '.inc.php', file_get_contents(__DIR__ . '/fixtures/login-form.php'));
+        }
         foreach (['css/styles_main.css', 'css/styles_zh.css', 'js/topbar.min.js', 'js/_global.stage.js', 'js/_global.produ.js', 'js/_global.all.js', 'js/_nav_drawer.js', 'js/_scrolling.js', 'js/scrollKeep.js', 'js/_form.js'] as $asset) {
             writeFixture($destination . '/' . $asset, '/* fixture asset */');
         }
@@ -98,19 +131,27 @@ try {
         $internal = str_replace("//    \$nav_pageCurrent_id", '      $nav_pageCurrent_id', $internal);
         $internal = str_replace("//    include(\$_SERVER['DOCUMENT_ROOT'] . \$dir_env . '/var/page.PAGEINT.var.inc.php');", "include(\$_SERVER['DOCUMENT_ROOT'] . \$dir_env . '/var/page.PAGEINT.var.inc.php');", $internal);
         writeFixture($destination . '/int.php', $internal);
+        // Simulate a project overriding $l after the early entry-point include.
+        $indexOverride = file_get_contents($destination . '/index.php');
+        $indexOverride = str_replace("    \$page_int      = 0;", "    \$l = 'en_US';\n    \$page_int      = 0;", $indexOverride);
+        writeFixture($destination . '/override.php', $indexOverride);
+        $internal = str_replace("    \$page_int               = 1;", "    \$l = 'en_US';\n    \$page_int               = 1;", $internal);
+        writeFixture($destination . '/int-override.php', $internal);
     }
 
     foreach (['', '/stage', '/test'] as $environment) {
-        foreach (['en_GB', 'es_AR', 'pt_BR'] as $locale) {
-            foreach (['index.php', 'home.php', 'contacto.php', 'index.SUBDOMAIN.php'] as $page) {
+        foreach (['en_GB', 'en_US', 'es_AR', 'pt_BR'] as $locale) {
+            $pages = ['index.php', 'home.php', 'contacto.php', 'index.SUBDOMAIN.php', 'gracias.php', 'construccion.php', 'legal/copyright.php', 'login/index.php', 'login/recuperar-contrasena.php'];
+            foreach (glob($root . '/src/error/*.php') as $errorPage) $pages[] = 'error/' . basename($errorPage);
+            foreach ($pages as $page) {
                 $result = renderPage($temporary, $page, ['environment' => $environment, 'query' => ['l' => $locale]]);
                 $html = $result['html'];
                 check($result['locale'] === $locale && $result['bootstrapLocale'] === $locale, 'Locale initialized before config');
-                check(str_contains($html, '<html lang="' . str_replace('_', '-', $locale) . '">'), 'Full document language');
+                checkLanguageLinks($html, $page, $environment, $locale);
                 foreach (['<!doctype html>', '<head>', '</head>', '<body', 'id="header"', 'id="main"', 'id="footer"', '</body>', '</html>'] as $marker) {
                     check(str_contains($html, $marker), $page . ' complete rendering: ' . $marker);
                 }
-                check(str_contains($html, $locale === 'en_GB' ? 'Back to top' : 'Subir al inicio'), 'Full-page translation fallback');
+                check(str_contains($html, in_array($locale, ['en_GB', 'en_US'], true) ? 'Back to top' : 'Subir al inicio'), 'Full-page translation fallback');
                 check(str_contains($html, 'href="' . $environment . '/?l=' . $locale . '"'), 'Navigation preserves locale and environment');
                 check(str_contains($html, 'content="' . ($environment ? 'noindex,nofollow' : 'index,follow') . '"'), 'Environment robots policy');
                 check(!str_contains($html, 'recaptcha/api.js'), 'No CAPTCHA bootstrap');
@@ -125,7 +166,17 @@ try {
                     check(str_contains($html, '<form') && str_contains($html, '</form>'), 'Complete contact form');
                     check(str_contains($html, 'value="AR"') && str_contains($html, 'value="UY"'), 'Country fallback without intl');
                     check(includedBefore($included, '/form.var.inc.php', '/common/head.inc.php'), 'Form configuration loads before head');
+                    $submitLabels = [];
+                    foreach (inputTags($html, 'button_form_submit__mainForm') as $submit) {
+                        preg_match('~value="([^"]*)"~', $submit, $value);
+                        $submitLabels[] = $value[1];
+                    }
+                    check(count(array_unique($submitLabels)) === 1, 'All submit alternatives use the same language');
                 }
+                if (str_starts_with($page, 'error/')) check(includedBefore($included, '/meta.openGraph.var.inc.php', '/common/head.inc.php'), 'Error metadata loads before head');
+                if (str_starts_with($page, 'login/')) check(includedBefore($included, '/lang.var.inc.php', '/page.login.var.inc.php'), 'Login language loads before project configuration');
+                if ($page === 'gracias.php') check(str_contains($html, in_array($locale, ['en_GB', 'en_US'], true) ? 'Your message has been successfully delivered' : 'Su mensaje fue enviado'), 'Localized thank-you message');
+                if ($page === 'legal/copyright.php') check(str_contains($html, in_array($locale, ['en_GB', 'en_US'], true) ? 'Under the following terms:' : 'Bajo los siguientes términos:'), 'Legal content uses selected translation');
                 if ($page === 'index.SUBDOMAIN.php') {
                     check($result['subdomainMetadata'] === ['SiteNameFull', 'SiteNameTitle', 'SiteNameShort', 'SiteNameTag'], 'Subdomain metadata defined');
                     check(str_contains($html, 'href="https://example.test/?a=1&amp;b=&quot;quoted&quot;"'), 'Redirect fallback attribute escaping');
@@ -243,19 +294,40 @@ try {
         if ($icu === 'available') check(str_contains($result['html'], 'Uruguay &amp; &lt;test&gt;'), 'ICU labels are escaped');
     }
 
-    foreach (['es_ES' => 'es', 'es_UY' => 'es', 'en_US' => 'en', 'zh_CN' => 'zh'] as $locale => $language) {
+    foreach (['es_ES', 'es_UY', 'en_US', 'zh_CN'] as $locale) {
         foreach (['', '/stage', '/test'] as $environment) {
             $result = renderPage($temporary, 'index.php', ['environment' => $environment, 'query' => ['l' => $locale]]);
-            $anchor = '~<a href="' . preg_quote($environment, '~') . '/\?l=' . $locale . '" hreflang="' . $language . '" class="[^"]*nav_lang_anchor_current[^"]*">~';
+            $language = site_language_state($locale)['site_lang_HTML_attr'];
+            $anchor = '~<a href="' . preg_quote($environment, '~') . '/index.php\?l=' . $locale . '" hreflang="' . $language . '" class="[^"]*nav_lang_anchor_current[^"]*" aria-current="true">~';
             check((bool) preg_match($anchor, $result['html']), 'Regional selector destination and active state: ' . $locale);
             check(!str_contains($result['html'], '/zh"'), 'No legacy Chinese path');
             if ($locale === 'en_US') {
-                check(!preg_match('~hreflang="zh" class="[^"]*nav_lang_anchor_current~', $result['html']), 'Chinese selector inactive for en_US');
+                check(!preg_match('~href="[^"]*l=zh_CN"[^>]*nav_lang_anchor_current~', $result['html']), 'Chinese selector inactive for en_US');
             }
         }
     }
+    $contextUri = '/stage/contacto.php?consulta=service%26A&l=en_US&filters%5B%5D=one&filters%5B%5D=two';
+    $result = renderPage($temporary, 'contacto.php', ['environment' => '/stage', 'query' => ['l' => 'en_US'], 'uri' => $contextUri]);
+    preg_match_all('~<(?:a|link)\b[^>]*href="([^"]+)"[^>]*hreflang="[^"]+"~', $result['html'], $contextLinks);
+    check(count($contextLinks[1]) === 15, 'Five alternates and ten unique selector choices');
+    foreach ($contextLinks[1] as $href) {
+        $href = html_entity_decode($href, ENT_QUOTES, 'UTF-8');
+        parse_str(parse_url($href, PHP_URL_QUERY) ?? '', $query);
+        check(parse_url($href, PHP_URL_PATH) === '/stage/contacto.php', 'Language change retains current page');
+        check(($query['consulta'] ?? '') === 'service&A' && ($query['filters'] ?? []) === ['one', 'two'], 'Language change retains other query parameters');
+    }
+    check(str_contains($result['html'], 'hreflang="en-US"'), 'US English is advertised explicitly');
+    foreach (['pt-BR', 'de-DE', 'fr-FR', 'ja-JP', 'zh-CN'] as $untranslated) {
+        check(!preg_match('~<link rel="alternate"[^>]*hreflang="' . $untranslated . '"~', $result['html']), 'Untranslated locale is not advertised as a translation');
+    }
     $result = renderPage($temporary, 'index.php', ['locale' => 'en_GB', 'query' => ['l' => 'es_AR']]);
     check($result['locale'] === 'en_GB', 'Explicit locale retains precedence on full page');
+    foreach (['override.php', 'int-override.php'] as $page) {
+        $result = renderPage($temporary, $page, ['environment' => '/stage', 'query' => ['l' => 'es_AR']]);
+        check($result['locale'] === 'en_US' && $result['contentLocale'] === 'en_US', 'Page-level override refreshes selected and rendered locale');
+        check(str_contains($result['html'], '<html lang="en-US">') && str_contains($result['html'], 'href="/stage/?l=en_US"'), 'Page-level override refreshes metadata and navigation');
+        if ($page === 'int-override.php') check($result['heading'] === 'TituloPageID_GB', 'Page-level override refreshes localized page variables');
+    }
     foreach (['en_GB' => 'TituloPageID_GB', 'es_AR' => 'TituloPageID', 'pt_BR' => 'TituloPageID'] as $locale => $heading) {
         $result = renderPage($temporary, 'int.php', ['query' => ['l' => $locale]]);
         check($result['heading'] === $heading && $result['locale'] === $locale, 'Page variables initialize language before main bootstrap');

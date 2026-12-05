@@ -8,7 +8,7 @@
 */
 
 /* // Address Principal // REF [13] ----------------------------------------- */
-if($l == 'en_GB'):
+if($site_lang_translation === 'en_GB'):
     $site_address_ADDRESSA_a   = 'bbbbbbbbbbbbbbbbbbbbbbbbbb Autonomous City of Buenos Aires';
     $site_address_ADDRESSA_b   = 'bbbbbbbbbbbbbbbbbbbbbbbbbb Autonomous City of Buenos Aires';
     $site_address_ADDRESSA     = $site_address_ADDRESSA_a . ' ' . $site_address_ADDRESSA_b;

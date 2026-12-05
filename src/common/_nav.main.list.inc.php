@@ -28,7 +28,7 @@
 
 <li class="nav_item_PAGEINT"> <?php // REF [45] ?>
     <a href="<?php echo $url_contacto; ?>&amp;consulta=servicioA" lang="<?php echo $site_lang_HTML_attr; ?>">
-        Quiero el servicio A
+        <?php echo $site_lang_translation === 'en_GB' ? 'Request service A' : 'Quiero el servicio A'; ?>
     </a>
 </li>
 

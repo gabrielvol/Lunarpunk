@@ -67,12 +67,30 @@
     include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/var/meta.openGraph.var.inc.php');     
     include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/common/head.inc.php');
 ?>
-<body>
+<body id="body" <?php echo $classes_body; ?>>
     <?php include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/common/header.inc.php'); ?>
     <div id="main" <?php echo $classes_main; ?> role="main">
         <?php if($page_redirect): include ($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/common/page.redirect.p.inc.php'); else: /* // REF [53*] Page redirect */ ?>
         
         <section class="container">
+            <?php if ($site_lang_translation === 'en_GB'): ?>
+            <h1 lang="<?php echo $site_lang_HTML_attr; ?>" class="black txAlignCenter">License</h1>
+            <p class="nota black">The content of this website is licensed under:</p>
+            <p class="lic black txAlignCenter">Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)</p>
+            <p class="heading2 txBold black">You are free to:</p>
+            <p class="black"><span class="txBold">Share</span> — copy and redistribute the material in any medium or format.</p>
+            <p class="nota black">The licensor cannot revoke these freedoms as long as you follow the license terms.</p>
+            <p class="heading2 txBold black">Under the following terms:</p>
+            <ul>
+                <li><span class="txBold">Attribution</span> You must give appropriate credit, provide a link to the license, and indicate whether changes were made. You may do so in any reasonable manner, but not in a way that suggests the licensor endorses you or your use.</li>
+                <li><span class="txBold">NonCommercial</span> You may not use the material for commercial purposes.</li>
+                <li><span class="txBold">NoDerivatives</span> If you remix, transform, or build upon the material, you may not distribute the modified material.</li>
+            </ul>
+            <ul class="mtl ptl">
+                <li><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.en" class="nota black">View summary</a></li>
+                <li><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en" class="nota black">View license</a></li>
+            </ul>
+            <?php else: ?>
             <h1 lang="<?php echo $site_lang_HTML_attr; ?>" class="black txAlignCenter">Licencia</h1>
             <p lang="<?php echo $site_lang_HTML_attr; ?>" class="nota black">El contenido de este sitio web se encuentra bajo la siguiente licencia:</p>
             <p lang="<?php echo $site_lang_HTML_attr; ?>" class="lic black txAlignCenter">Atribución-NoComercial-SinDerivadas 4.0 Internacional (CC BY-NC-ND 4.0)</p>
@@ -89,6 +107,7 @@
                 <li lang="<?php echo $site_lang_HTML_attr; ?>"><a lang="<?php echo $site_lang_HTML_attr; ?>" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es#" class="nota black">Ver Resumen</a></li>
                 <li lang="<?php echo $site_lang_HTML_attr; ?>"><a lang="<?php echo $site_lang_HTML_attr; ?>" href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode" class="nota black">Ver Licencia</a></li>
             </ul>
+            <?php endif; ?>
         </section>
         
         <?php endif; /* Cierra el condicional // REF [53*] Page redirect */ ?>
