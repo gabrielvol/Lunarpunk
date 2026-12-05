@@ -1,5 +1,5 @@
 # Cambio de entorno [/env_cambiar.ps1]
-# Descripcion: sincroniza las asignaciones PHP, JS y Sass sin compilar ni subir archivos.
+# Descripcion: sincroniza las asignaciones PHP y Sass sin compilar ni subir archivos.
 param(
     [Parameter(Mandatory = $true)]
     [ValidateSet('produccion', 'stage', 'test')]
@@ -26,13 +26,12 @@ try {
         throw 'Los scripts deben estar en la raiz del repositorio Git.'
     }
     $lista_json = & git -C $PSScriptRoot -c core.quotePath=true ls-files --cached --others --exclude-standard -- src/
-    if ($LASTEXITCODE -ne 0) { throw 'No se pudo obtener la lista de archivos PHP y JS.' }
+    if ($LASTEXITCODE -ne 0) { throw 'No se pudo obtener la lista de archivos PHP.' }
     $archivos_fuente = @($lista_json | ForEach-Object {
         $nombre = $_
         if ($nombre.StartsWith('"')) { $nombre = ConvertFrom-Json $nombre }
-        if (($nombre.EndsWith('.php') -or ($nombre.StartsWith('src/js/') -and $nombre.EndsWith('.js'))) -and
+        if ($nombre.EndsWith('.php') -and
             $nombre -notmatch '(^|/)(-[^/]*|_ignored|PHPMailer)(/|$)' -and
-            $nombre -notmatch '(^|/)([^/]*\.min\.js|modernizr2\.8\.3\.js)$' -and
             $nombre -ne 'src/var/secrets.var.inc.php') {
             Join-Path $PSScriptRoot $nombre
         }
@@ -40,26 +39,23 @@ try {
 
     # La codificacion Latin-1 permite sustituir solo ASCII conservando los demas bytes,
     # incluida la marca BOM, los acentos y los saltos de linea originales.
+    # Leer bytes evita que ReadAllText detecte el BOM y cambie la codificacion.
     $codificacion = [Text.Encoding]::GetEncoding(28591)
     $cambios = New-Object System.Collections.Generic.List[object]
-    $patron_php = [regex]'(?m)^(?<inicio>[\t ]*\$dir_env[\t ]*=[\t ]*)(?<comilla>[''"])[^''"\r\n]*\k<comilla>(?<fin>[\t ]*;)'
-    $patron_js = [regex]'(?m)^(?<inicio>[\t ]*var[\t ]+dir_env_js[\t ]*=[\t ]*)(?<comilla>[''"])[^''"\r\n]*\k<comilla>(?<fin>[\t ]*;)'
-    $patron_asset = [regex]'(?m)^(?<inicio>[\t ]*function[\t ]+asset_versioned\s*\(\s*string\s+\$path\s*,\s*string\s+\$dir_env\s*=\s*)(?<comilla>[''"])[^''"\r\n]*\k<comilla>(?<fin>\s*,)'
+    $patron_php = [regex]'(?m)^(?<inicio>(?:\xEF\xBB\xBF)?[\t ]*\$dir_env[\t ]*=[\t ]*)(?<comilla>[''"])[^''"\r\n]*\k<comilla>(?<fin>[\t ]*;)'
+    $patron_asset = [regex]'(?m)^(?<inicio>(?:\xEF\xBB\xBF)?[\t ]*function[\t ]+asset_versioned\s*\(\s*string\s+\$path\s*,\s*string\s+\$dir_env\s*=\s*)(?<comilla>[''"])[^''"\r\n]*\k<comilla>(?<fin>\s*,)'
     $cantidad_php = 0
-    $cantidad_js = 0
     foreach ($archivo in $archivos_fuente) {
-        $contenido = [IO.File]::ReadAllText($archivo, $codificacion)
+        $contenido = $codificacion.GetString([IO.File]::ReadAllBytes($archivo))
         $patron = $patron_php
-        if ([IO.Path]::GetExtension($archivo) -eq '.js') {
-            $patron = $patron_js
-        } elseif ($archivo -eq (Join-Path $directorio_src 'common/asset.filemtime.inc.php')) {
+        if ($archivo -eq (Join-Path $directorio_src 'common/asset.filemtime.inc.php')) {
             $patron = $patron_asset
             if ($patron.Matches($contenido).Count -ne 1) {
                 throw 'No se encontro el parametro $dir_env de asset_versioned().'
             }
         }
         if (!$patron.IsMatch($contenido)) { continue }
-        if ([IO.Path]::GetExtension($archivo) -eq '.js') { $cantidad_js++ } else { $cantidad_php++ }
+        $cantidad_php++
         $nuevo = $patron.Replace($contenido, {
             param($coincidencia)
             $coincidencia.Groups['inicio'].Value + "'" + $ruta + "'" + $coincidencia.Groups['fin'].Value
@@ -70,9 +66,9 @@ try {
     }
     if ($cantidad_php -eq 0) { throw 'No se encontraron asignaciones de $dir_env en PHP.' }
 
-    $contenido_sass = [IO.File]::ReadAllText($archivo_sass, $codificacion)
-    $patron_seleccion = [regex]'(?m)^(?<inicio>[\t ]*\$dir_env[\t ]*:[\t ]*)[^;\r\n]+;'
-    $patron_destino = [regex]('(?m)^(?<inicio>[\t ]*\$dir_env-' + $Entorno + '[\t ]*:[\t ]*)(?<comilla>[''"])[^''"\r\n]*\k<comilla>(?<fin>[\t ]*;)')
+    $contenido_sass = $codificacion.GetString([IO.File]::ReadAllBytes($archivo_sass))
+    $patron_seleccion = [regex]'(?m)^(?<inicio>(?:\xEF\xBB\xBF)?[\t ]*\$dir_env[\t ]*:[\t ]*)[^;\r\n]+;'
+    $patron_destino = [regex]('(?m)^(?<inicio>(?:\xEF\xBB\xBF)?[\t ]*\$dir_env-' + $Entorno + '[\t ]*:[\t ]*)(?<comilla>[''"])[^''"\r\n]*\k<comilla>(?<fin>[\t ]*;)')
     if ($patron_seleccion.Matches($contenido_sass).Count -ne 1 -or
         $patron_destino.Matches($contenido_sass).Count -ne 1) {
         throw 'Sass debe tener una seleccion $dir_env y una definicion del entorno de destino.'
@@ -89,12 +85,12 @@ try {
         $cambios.Add(@{ Archivo = $archivo_sass; Contenido = $nuevo_sass })
     }
 
-    # Validar PHP, JS y Sass antes de escribir; no modificar archivos que ya coinciden.
+    # Validar PHP y Sass antes de escribir; no modificar archivos que ya coinciden.
     foreach ($cambio in $cambios) {
-        [IO.File]::WriteAllText($cambio.Archivo, $cambio.Contenido, $codificacion)
+        [IO.File]::WriteAllBytes($cambio.Archivo, $codificacion.GetBytes($cambio.Contenido))
         Write-Host ('Actualizado: ' + $cambio.Archivo.Substring($PSScriptRoot.Length + 1))
     }
-    Write-Host ("Entorno: {0}. Ruta: '{1}'. PHP revisados: {2}. JS revisados: {3}. Archivos modificados: {4}." -f $Entorno, $ruta, $cantidad_php, $cantidad_js, $cambios.Count)
+    Write-Host ("Entorno: {0}. Ruta: '{1}'. PHP revisados: {2}. Archivos modificados: {3}." -f $Entorno, $ruta, $cantidad_php, $cambios.Count)
     Write-Host 'Compila los estilos antes de subir el contenido de src/ al servidor.'
     exit 0
 } catch {
