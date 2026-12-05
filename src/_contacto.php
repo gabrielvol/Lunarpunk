@@ -1,5 +1,5 @@
 <?php
-    $dir_env = '/stage';
+    $dir_env = '';
 //    include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/gettext/languageCheck.inc.php');
 //    $page_var               = $_GET['page_var']; 
     

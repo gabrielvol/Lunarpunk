@@ -8,8 +8,8 @@ $dir_env-altProduccion:    "/x";
 $dir_env-maqueta:       "/x";
 $dir_env-responsive:    "/x";
 
-$dir_env-test:          "/x";
+$dir_env-test:          "/test";
 $dir_env-stage:         "/stage";
 $dir_env-produccion:    "";
 
-$dir_env:               $dir_env-stage;
+$dir_env:               $dir_env-produccion;
