@@ -23,7 +23,7 @@
 <link href="<?php echo asset_versioned('/css/uikit.min.css', $dir_env); ?>" rel="stylesheet"> */
 
 
-if(isset($gettext_lang) && $gettext_lang == 'zh_CN'): /* // REF [14a] Idioma Chino ZH, MingLiu font */ ?>
+if($l == 'zh_CN'): /* // REF [14a] Idioma Chino ZH, MingLiu font */ ?>
 <link href="<?php echo asset_versioned('/css/styles_zh.css', $dir_env); ?>" rel="stylesheet">
 
 <?php else: ?>

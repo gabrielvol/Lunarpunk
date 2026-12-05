@@ -4,7 +4,7 @@
    ========================================================================== */
 
 // Nav para cambiar idioma del sitio
-// REF [14] Gettext Locales
+// REF [14] Idiomas con $l
 // REF [33]
 
 ?>

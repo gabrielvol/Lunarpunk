@@ -40,18 +40,19 @@ $page_noTrack           = (!empty($dir_env)) ? 1 : 0;
    Los archivos data.PAGEINT tambien deben ser cargados en `[/src/var/main.var.inc.php]` */
 // include('data.PAGEINT.var.inc.php');
 
-if(isset($gettext_lang)){
+include_once(__DIR__ . '/lang.var.inc.php');
     
-if($gettext_lang == 'en_GB'){
+if($l == 'en_GB'):
     $PAGEINT_title_PAGEID    = 'TituloPageID_GB';
 /*
     $PAGEINT_title_PAGEID    = 'TituloPageID_GB';
     $PAGEINT_title_PAGEID    = 'TituloPageID_GB';
 */
 
-    if($nav_pageCurrent_id == "page_PAGEINT_ID"){
+    if($nav_pageCurrent_id == "page_PAGEINT_ID"):
         $page_title_id          = $PAGEINT_title_PAGEID;
-        $page_heading_id = $PAGEINT_title_PAGEID; }
+        $page_heading_id = $PAGEINT_title_PAGEID;
+    endif;
 /*
     if($nav_pageCurrent_id == "page_PAGEINT_ID"){
       $page_title_id = $PAGEINT_title_PAGEID;
@@ -59,41 +60,23 @@ if($gettext_lang == 'en_GB'){
 */
 
 
-} elseif($gettext_lang == 'xx_XX'){
-    $PAGEINT_title_PAGEID    = 'sinTraduccion';
-/*
-    $PAGEINT_title_PAGEID    = 'sinTraduccion';
-    $PAGEINT_title_PAGEID    = 'sinTraduccion';
-*/
-    
-    $nav_main_item_PAGEINTID    = '';
-
-    if($nav_pageCurrent_id == "page_PAGEINT_ID"){
-        $page_title_id = $PAGEINT_title_PAGEID;
-        $page_heading_id = $PAGEINT_title_PAGEID; }
-/*
-    if($nav_pageCurrent_id == "page_PAGEINT_ID"){
-      $page_title_id = $PAGEINT_title_PAGEID;
-      $page_heading_id = $PAGEINT_title_PAGEID; }
-*/    
-
-
-} else {
+else:
     $PAGEINT_title_PAGEID       = 'TituloPageID';
 /*
     $PAGEINT_title_PAGEID       = 'TituloPageID';
     $PAGEINT_title_PAGEID       = 'TituloPageID';
 */    
     
-    if($nav_pageCurrent_id == "page_PAGEINT_ID"){
+    if($nav_pageCurrent_id == "page_PAGEINT_ID"):
         $page_title_id = $PAGEINT_title_PAGEID;
-        $page_heading_id    = $PAGEINT_title_PAGEID; }
+        $page_heading_id    = $PAGEINT_title_PAGEID;
+    endif;
 
 /*
     if($nav_pageCurrent_id == "page_PAGEINT_ID"){
       $page_title_id = $PAGEINT_title_PAGEID;
       $page_heading_id = $PAGEINT_title_PAGEID; }
 */    
-} }
+endif;
 
 ?>

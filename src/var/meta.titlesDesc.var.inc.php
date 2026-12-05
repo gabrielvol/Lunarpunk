@@ -28,10 +28,8 @@
  * que modificar la variable `$page_desc` en el archivo de la pagina
 */
 
-if(isset($gettext_lang)){
-
 /* // en_GB ----------------------------------------------------------------- */
-if($gettext_lang == 'en_GB'){
+if($l == 'en_GB'):
     $site_name_full         = 'SiteNameFull';
     $site_name_title        = 'SiteNameTitle';
     $site_name_form        = 'SiteNameShort'; // . $country_suffix;
@@ -70,48 +68,8 @@ if($gettext_lang == 'en_GB'){
     $page_desc_global       = '';
 
 
-/* // xx_XX ----------------------------------------------------------------- */
-} elseif($gettext_lang == 'xx_XX'){
-    $site_name_full          = 'SiteNameFull';
-    $site_name_title         = 'SiteNameTitle';
-    $site_name_form         = 'SiteNameShort'; // . $country_suffix;
-    $site_name_tag           = 'SiteNameTag';
-    $site_name_brand        = 'SiteNameBrand';
-
-/* Las variables $page_title_home_PAGEINT se usan en:
- * 1. La construccion del título de las páginas internas que tienen declarado un ID
- * $page_title = $page_title_id . " | " . $page_title_home_PAGEINT . " | " . $site_name_title;
- * 
- * 2. Para los items en el menu principal de navegacion [/src/common/nav.main.list.inc.php]
- */
-    
-    $page_title_home_contacto   = 'sinTraduccion';     
-    $page_title_home_gracias    = 'sinTraduccion';
-    $page_title_home_copyright  = 'sinTraduccion'; 
-
-// $page_title_home_PAGEINT = 'sinTraduccion';
-// $page_title_home_PAGEINT = 'sinTraduccion';
-
-// $page_title_redirect  = 'redirect';
-    
-/*___ Nav Main items ____________________*/
-    $nav_main_item_home         = 'Home';
-    $nav_main_item_contacto     = $page_title_home_contacto; 
-
-// $nav_main_item_PAGEINT = $page_title_home_PAGEINT;
-// $nav_main_item_PAGEINT = $page_title_home_PAGEINT;
-
-// $nav_main_item_PAGEID       = 'sinTraduccion_id';
-    
-/*___ Descripcion global _ ~ 160 char ___
-   ·_______________________________________________________________________________________________________________________________________________________________________·
-   123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789
-*/
-    $page_desc_global        = 'sinTraduccion';
-
-
 /* // es_AR ----------------------------------------------------------------- */
-} } else {
+else:
     $site_name_full     = 'SiteNameFull';
     $site_name_title    = 'SiteNameTitle';
     $site_name_form     = 'SiteNameShort'; // . $country_suffix;
@@ -153,6 +111,6 @@ if($gettext_lang == 'en_GB'){
    123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789-123456789
 */
     $page_desc_global       = '';
-}
+endif;
 
 ?>

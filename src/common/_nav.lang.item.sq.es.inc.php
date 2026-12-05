@@ -3,6 +3,6 @@
         <span>
             ES
         </span>
-        <span class="visuallyHidden" lang="es-AR"><?php echo $gettext_lang_name_AR; ?></span>
+        <span class="visuallyHidden" lang="es-AR"><?php if($l == 'en_GB'): ?>Spanish (Argentina)<?php else: ?>Español (Argentina)<?php endif; ?></span>
     </a>
 </li>

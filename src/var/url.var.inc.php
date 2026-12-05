@@ -6,7 +6,7 @@
 /* // Descripcion ----------------------------------------------------------- *
    Definición de urls y href del sitio.
 
-   #domain #subdomain #url #href #hash #gettext
+   #domain #subdomain #url #href #hash #language
 */
 
 /* // global urls // REF [54] ----------------------------------------------- */
@@ -80,35 +80,35 @@ $url_main_hs_HOME             = $url_home . $hash_main;
 // $url-SECCION-hs-PAGINA          = $url_PAGINA . $hash-SECCION;
 
 /*___ urls con variable de idioma al final _
-    $url_root           = $dir_env . '/' . $gettext_lang_url;
-    $url_index          = $dir_env . '/index.php' . $gettext_lang_url;
-    //$url_home         = $dir_env . '/home.php' . $gettext_lang_url;
-    $url_contacto       = $dir_env . '/contacto.php' . $gettext_lang_url;
-    //$url_gracias        = $dir_env . '/gracias.php' . $gettext_lang_url;
-    //$url_construccion   = $dir_env . '/construccion.php' . $gettext_lang_url;
-    //$url_copyright      = $dir_env . '/legal/copyright.php' . $gettext_lang_url;
+    $url_root           = $dir_env . '/' . $lang_url;
+    $url_index          = $dir_env . '/index.php' . $lang_url;
+    //$url_home         = $dir_env . '/home.php' . $lang_url;
+    $url_contacto       = $dir_env . '/contacto.php' . $lang_url;
+    //$url_gracias        = $dir_env . '/gracias.php' . $lang_url;
+    //$url_construccion   = $dir_env . '/construccion.php' . $lang_url;
+    //$url_copyright      = $dir_env . '/legal/copyright.php' . $lang_url;
     $url_logo           = $url_root;
 
-    // $url_PAGINA         = $dir_env . '/pagina.php' . $gettext_lang_url;
-    // $url_PAGINA         = $dir_env . '/pagina.php' . $gettext_lang_url;
-    // $url_PAGINA         = $dir_env . '/pagina.php' . $gettext_lang_url;
+    // $url_PAGINA         = $dir_env . '/pagina.php' . $lang_url;
+    // $url_PAGINA         = $dir_env . '/pagina.php' . $lang_url;
+    // $url_PAGINA         = $dir_env . '/pagina.php' . $lang_url;
 */    
 
 /*___ urls para hashes __________________
-    $url_main_hs        = $dir_env . '/' . $gettext_lang_url . $hash_main;
-    //$url_inicio_hs      = $dir_env . '/' . $gettext_lang_url . $hash_inicio;
-    //$url_contacto_hs    = $dir_env . '/' . $gettext_lang_url . $hash_contacto;
-    // $url_SECCION_hs     = $dir_env . '/' . $gettext_lang_url . $hash_SECCION;
-    // $url_SECCION_hs     = $dir_env . '/' . $gettext_lang_url . $hash_SECCION;
-    // $url_SECCION_hs     = $dir_env . '/' . $gettext_lang_url . $hash_SECCION;
+    $url_main_hs        = $dir_env . '/' . $lang_url . $hash_main;
+    //$url_inicio_hs      = $dir_env . '/' . $lang_url . $hash_inicio;
+    //$url_contacto_hs    = $dir_env . '/' . $lang_url . $hash_contacto;
+    // $url_SECCION_hs     = $dir_env . '/' . $lang_url . $hash_SECCION;
+    // $url_SECCION_hs     = $dir_env . '/' . $lang_url . $hash_SECCION;
+    // $url_SECCION_hs     = $dir_env . '/' . $lang_url . $hash_SECCION;
 
     $url_main_hs_HOME     = $url_home . $url_main_hs;
     //$url_inicio_hs_HOME   = $url_home . $url_inicio_hs;
     //$url_contacto_hs_HOME = $url_home . $url_contacto_hs;
-    // $url_PAGINA_hs_PAGINA_gettext   = $url_PAGINA . $hash_PAGINA;
-    // $url_PAGINA_hs_PAGINA_gettext   = $url_PAGINA . $hash_PAGINA;
-    // $url_PAGINA_hs_PAGINA_gettext   = $url_PAGINA . $hash_PAGINA;
-*/    
+    // $url_PAGINA_hs_PAGINA_lang   = $url_PAGINA . $hash_PAGINA;
+    // $url_PAGINA_hs_PAGINA_lang   = $url_PAGINA . $hash_PAGINA;
+    // $url_PAGINA_hs_PAGINA_lang   = $url_PAGINA . $hash_PAGINA;
+*/   
     
     
 /* // url subdomain // REF [54] --------------------------------------------- *

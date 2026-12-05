@@ -1,6 +1,5 @@
 <?php
     $dir_env = '';
-//    include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/gettext/languageCheck.inc.php');
      
     include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/var/page.error.var.inc.php');
     
@@ -18,7 +17,7 @@
 <body id="body" class="body_page_error">
     <?php include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/common/header.inc.php'); ?>
     <div id="main" <?php echo $classes_main; ?> role="main">
-        <h1 lang="<?php echo $site_lang_HTML_attr; ?>"><?php if(isset($gettext_lang)){ if($gettext_lang == 'de_DE') { echo 'SinTraduccion'; } elseif($gettext_lang == 'en_GB') { echo 'Page Not Found'; } elseif($gettext_lang == 'pt_BR') { echo 'SinTraduccion'; } else { echo 'P&aacute;gina no encontrada'; } } ?>.</h1>
+        <h1 lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($l == 'en_GB'): ?>Page Not Found<?php else: ?>P&aacute;gina no encontrada<?php endif; ?>.</h1>
         <p lang="<?php echo $site_lang_HTML_attr; ?>" class="errorType">Error 502.</p>
         <?php include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/common/page.error.p.inc.php'); ?>
     </div>

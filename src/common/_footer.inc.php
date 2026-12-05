@@ -9,12 +9,12 @@
         <img src="<?php echo $dir_env; ?>/img/logo_footer.svg" class="logo_footer" alt="<?php echo $site_name_full; ?>." />
     </div>
     <div class="footer_txt"> <?php /* // REF [20] */ ?>
-        <p lang="<?php echo $site_lang_HTML_attr; ?>" class="footer_address"><?php echo _("Direcci&oacute;n"); ?>: <a href="<?php echo $site_address_ADDRESSA_map_url; ?>" target="_blank"><?php echo $site_address_ADDRESSA; ?></a></p>
-        <p lang="<?php echo $site_lang_HTML_attr; ?>" class="footer_tel"><?php echo _("Tel&eacute;fono"); ?>: <a <?php echo $site_tel_XXXX_call_href; ?>><?php echo $site_tel_XXXX_formatted; ?></a></p>
-        <p lang="<?php echo $site_lang_HTML_attr; ?>" class="footer_mail"><?php echo _("Correo electr&oacute;nico"); ?>: <a <?php echo $site_email_CONTACTO_href; ?>><?php echo $site_email_CONTACTO_address; ?></a></p>
+        <p lang="<?php echo $site_lang_HTML_attr; ?>" class="footer_address"><?php if($l == 'en_GB'): ?>Address<?php else: ?>Direcci&oacute;n<?php endif; ?>: <a href="<?php echo $site_address_ADDRESSA_map_url; ?>" target="_blank"><?php echo $site_address_ADDRESSA; ?></a></p>
+        <p lang="<?php echo $site_lang_HTML_attr; ?>" class="footer_tel"><?php if($l == 'en_GB'): ?>Phone<?php else: ?>Tel&eacute;fono<?php endif; ?>: <a <?php echo $site_tel_XXXX_call_href; ?>><?php echo $site_tel_XXXX_formatted; ?></a></p>
+        <p lang="<?php echo $site_lang_HTML_attr; ?>" class="footer_mail"><?php if($l == 'en_GB'): ?>Email<?php else: ?>Correo electr&oacute;nico<?php endif; ?>: <a <?php echo $site_email_CONTACTO_href; ?>><?php echo $site_email_CONTACTO_address; ?></a></p>
     </div>  
     
-    <nav class="nav_footer" aria-label="<?php echo _("Men&uacute; principal del sitio"); ?>.">
+    <nav class="nav_footer" aria-label="<?php if($l == 'en_GB'): ?>Site main menu<?php else: ?>Men&uacute; principal del sitio<?php endif; ?>.">
         <ul class="nav_main_ul unstyled clearfix">
             <?php include('nav.main.list.inc.php'); ?>                
         </ul>
@@ -26,9 +26,9 @@
         <a href="<?php echo $site_address_ADDRESSA_map_url ?>" target="_blank"><?php echo $site_address_ADDRESSA; ?></a>
     </p>
     
-    <p lang="<?php echo $site_lang_HTML_attr; ?>"><?php echo _("Tel&eacute;fono"); ?>: <a <?php echo $site_tel_XXXX_call_href; ?>><?php echo $site_tel_XXXX_formatted; ?></a></p>
+    <p lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($l == 'en_GB'): ?>Phone<?php else: ?>Tel&eacute;fono<?php endif; ?>: <a <?php echo $site_tel_XXXX_call_href; ?>><?php echo $site_tel_XXXX_formatted; ?></a></p>
     
-    <p lang="<?php echo $site_lang_HTML_attr; ?>"><?php echo _("Correo electr&oacute;nico"); ?>: <a <?php echo $site_email_CONTACTO_href; ?>><?php echo $site_email_CONTACTO_address; ?></a></p>
+    <p lang="<?php echo $site_lang_HTML_attr; ?>"><?php if($l == 'en_GB'): ?>Email<?php else: ?>Correo electr&oacute;nico<?php endif; ?>: <a <?php echo $site_email_CONTACTO_href; ?>><?php echo $site_email_CONTACTO_address; ?></a></p>
     
     <p lang="<?php echo $site_lang_HTML_attr; ?>" class="copy_footer">&copy; Copyright <?php echo $date_year_actual ." - ". $site_name_full; ?></p>
     
@@ -39,8 +39,8 @@
     <div class="legal_footer">
         <ul class="horizontal clearfix containerAT">
             <li lang="<?php echo $site_lang_HTML_attr; ?>" class="legal_copy">&copy; Copyright <?php echo $date_year_actual ." - ". $site_name_full; ?></li>
-            <li lang="<?php echo $site_lang_HTML_attr; ?>" class="legal_tos"><a lang="<?php echo $site_lang_HTML_attr; ?>" href="/legal/" class="displayBlock"><?php echo _("Privacidad y Condiciones"); ?></a></li>
-            <li lang="<?php echo $site_lang_HTML_attr; ?>" class="legal_studio"><?php echo _("Web Design By"); ?><a lang="<?php echo $site_lang_HTML_attr; ?>" href="https://www.instagram.com/xxxxxx/" class="displayBlock txAlignCenterBT">Estudio De Diseño</a></li>
+            <li lang="<?php echo $site_lang_HTML_attr; ?>" class="legal_tos"><a lang="<?php echo $site_lang_HTML_attr; ?>" href="/legal/" class="displayBlock"><?php if($l == 'en_GB'): ?>Privacy and Terms<?php else: ?>Privacidad y Condiciones<?php endif; ?></a></li>
+            <li lang="<?php echo $site_lang_HTML_attr; ?>" class="legal_studio"><?php if($l == 'en_GB'): ?>Web Design By<?php else: ?>Diseño web por<?php endif; ?><a lang="<?php echo $site_lang_HTML_attr; ?>" href="https://www.instagram.com/xxxxxx/" class="displayBlock txAlignCenterBT">Estudio De Diseño</a></li>
         </ul>
     </div> 
 </footer>

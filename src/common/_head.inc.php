@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<?php if(isset($gettext_lang) && $gettext_lang == 'zh_CN'): ?>
+<?php if($l == 'zh_CN'): ?>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&display=swap" rel="stylesheet">
 <?php else: ?>
     <link href="https://fonts.googleapis.com/css2?family=Allura&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
@@ -172,7 +172,6 @@ DNS-prefetch, notifies the client that there are assets we’ll need later from 
 
 <?php
     include('head.js.inc.php');
-//    include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/gettext/locale.inc.php');
 //    include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/common/speller.inc.php');
 ?>
 

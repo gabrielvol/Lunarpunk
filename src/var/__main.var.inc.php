@@ -31,7 +31,7 @@ include('act/nav.act.inc.php');
     
     
 /* // Data ------------------------------------------------------------------ */
-if (!isset($gettext_act)) { include('lang.var.inc.php'); }
+include_once(__DIR__ . '/lang.var.inc.php');
 //include('date.var.inc.php');
 include('url.var.inc.php');
 // include('web.var.inc.php');

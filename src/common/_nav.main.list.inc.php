@@ -49,9 +49,9 @@
     </a>
 </li>
 
-<?php /* Con gettext */ ?>
+<?php /* Con idioma en la URL */ ?>
 <li class="nav_item_PAGEINT nav_item_noLink_js">
-    <a <?php if($page_int == 1) { echo 'href="'. $url_PAGEINT_full_gettext .'"'; } else { echo $href_PAGEINT_gettext; } ?> lang="<?php echo $site_lang_HTML_attr; ?>">
+    <a <?php if($page_int == 1) { echo 'href="'. $url_PAGEINT_full_lang .'"'; } else { echo $href_PAGEINT_lang; } ?> lang="<?php echo $site_lang_HTML_attr; ?>">
         <?php echo $nav_main_item_PAGEINT; ?>
     </a>
 </li>

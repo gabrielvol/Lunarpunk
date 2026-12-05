@@ -1,7 +1,5 @@
 <?php
-    $dir_env = '';
-    
-//    include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/gettext/languageCheck.inc.php');
+    $dir_env = '';    
     
     $page_int      = 0;
     $nav_pageCurrent        = 'page_subdomain_SUBDOMAIN';

@@ -4,6 +4,25 @@
 ### Versiones
 1.0.0 Project ini
 
+### Traducciones
+
+Las traducciones se escriben directamente con `$l`, definido en
+`src/var/lang.var.inc.php`. Inglés usa `en_GB`; español es la alternativa.
+Se puede asignar `$l` antes de cargar las variables o usar `?l=en` / `?l=es`.
+Los nombres con `_` inicial siguen siendo plantillas pendientes de editar.
+
+```php
+<?php if($l == 'en_GB'): ?>
+    English translation
+<?php else: ?>
+    Traducción en español
+<?php endif; ?>
+```
+
+Los textos guardados en variables o listas usan la misma condición antes de
+asignarlos. Para verificar las traducciones sin extensiones opcionales de PHP:
+`php -n tests/translations.test.php`.
+
 #### Licencia
 CC BY-NC-ND 4.0  
 Reconocimiento-NoComercial-SinObraDerivada 4.0 Internacional  

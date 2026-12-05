@@ -16,4 +16,4 @@ include('button.siteTop.inc.php');
  * 
  */ ?>
 
-<a href="<?php echo $hash_body; ?>" class="button_siteTop" role="button" aria-pressed="false"><?php echo _("Subir al inicio"); ?></a>
+<a href="<?php echo $hash_body; ?>" class="button_siteTop" role="button" aria-pressed="false"><?php if($l == 'en_GB'): ?>Back to top<?php else: ?>Subir al inicio<?php endif; ?></a>

@@ -8,23 +8,15 @@
 */
 
 /* // Address Principal // REF [13] ----------------------------------------- */
-if(isset($gettext_lang)){
-    if($gettext_lang == 'en_GB'){
-        $site_address_ADDRESSA_a   = 'bbbbbbbbbbbbbbbbbbbbbbbbbb Autonomous City of Buenos Aires';
-        $site_address_ADDRESSA_b   = 'bbbbbbbbbbbbbbbbbbbbbbbbbb Autonomous City of Buenos Aires';
-        $site_address_ADDRESSA     = $site_address_ADDRESSA_a . ' ' . $site_address_ADDRESSA_b;  
-
-
-    } elseif($gettext_lang == 'xx_XX'){
-    //   $site_address_ADDRESSA_a               = 'aaaaaaaaaaaaaaaaaaaaaaaaaa';     
-    //   $site_address_ADDRESSA_b               = 'aaaaaaaaaaaaaaaaaaaaaaaaaa';
-    //   $site_address_ADDRESSA                 = $site_address_ADDRESSA_a . ' ' . $site_address_ADDRESSA_b;
-        
-} } else {      
+if($l == 'en_GB'):
+    $site_address_ADDRESSA_a   = 'bbbbbbbbbbbbbbbbbbbbbbbbbb Autonomous City of Buenos Aires';
+    $site_address_ADDRESSA_b   = 'bbbbbbbbbbbbbbbbbbbbbbbbbb Autonomous City of Buenos Aires';
+    $site_address_ADDRESSA     = $site_address_ADDRESSA_a . ' ' . $site_address_ADDRESSA_b;
+else:
     $site_address_ADDRESSA_a               = 'aaaaaaaaaaaaaaaaaaaaaaaaaa';     
     $site_address_ADDRESSA_b               = 'aaaaaaaaaaaaaaaaaaaaaaaaaa';
     $site_address_ADDRESSA                 = $site_address_ADDRESSA_a . ' ' . $site_address_ADDRESSA_b; 
-} 
+endif;
 
 $site_address_ADDRESSA_map_url         = 'https_goo_gl_maps_aaaaaaaaaaaa';
 $site_address_ADDRESSA_map_href        = 'href="' . $site_address_ADDRESSA_map_url . '"';

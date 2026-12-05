@@ -1,4 +1,10 @@
 <?php
+if($l == 'en_GB'):
+    $form_status_close_label__mainForm = 'Close';
+else:
+    $form_status_close_label__mainForm = 'Cerrar';
+endif;
+
 /*
 // REF [29] Form Status OK, tick
 // REF [50] Google reCaptcha
@@ -120,16 +126,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 /* // INICIA MENSAJE OK EN $form_status_ ------------------------------------ *
                     $form_validation_div_class__mainForm = 'displayNone';
                     
-                    $form_status_marquee__mainForm = '<p class="form_status form_status_ok" role="alert" autofocus>'. _("$form_status_ok_globalB__mainForm") .'</p>';
+                    $form_status_marquee__mainForm = '<p class="form_status form_status_ok" role="alert" autofocus>'. $form_status_ok_globalB__mainForm .'</p>';
 //FIN mensaje ok en $form_status_ ------------------------------------------- */
              
 /* // INICIA MENSAJE OK EN POPUP -------------------------------------------- */
                     $form_status_pop__mainForm = '<div class="pop_general pop_warning pop_formStatus" role="alertdialog" aria-labelledby="formOK">'
                             . '<div role="document" tabindex="0">'
-                            . '<button type="button" class="button_close button_close_pop hover_grow_S_ani">'. _("Cerrar") .'</button>'
-                            . '<h2 id="formOK" class="'. $form_status_pop_h2_ok_classes__mainForm .'">'. _("$form_status_ok_globalA__mainForm") .'</h2>'
-                            . '<p>'. _("$form_status_ok_globalB__mainForm") .'</p>'
-                            . '<button type="button" class="button_submit_pop button_submit_pop_formStatus" name="pop_formStatus_close" aria-pressed="false">'. _("OK") .'</button>'
+                            . '<button type="button" class="button_close button_close_pop hover_grow_S_ani">'. $form_status_close_label__mainForm .'</button>'
+                            . '<h2 id="formOK" class="'. $form_status_pop_h2_ok_classes__mainForm .'">'. $form_status_ok_globalA__mainForm .'</h2>'
+                            . '<p>'. $form_status_ok_globalB__mainForm .'</p>'
+                            . '<button type="button" class="button_submit_pop button_submit_pop_formStatus" name="pop_formStatus_close" aria-pressed="false">OK</button>'
                             . '</div>'
                             . '</div>'
                             . '<div class="modal_global modal_formStatus"></div>';
@@ -146,17 +152,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 /* // INICIA MENSAJE ERROR EN $form_status_ --------------------------------- *
                     $form_validation_div_class__mainForm = 'displayNone';
                     
-                    $form_status_marquee__mainForm = '<p class="form_status form_status_error" role="alert" autofocus>'. _("$form_status_error_globalA__mainForm") .' <span class="displayBlock">'. _("$form_status_error_globalB__mainForm") .'</span></p>';
+                    $form_status_marquee__mainForm = '<p class="form_status form_status_error" role="alert" autofocus>'. $form_status_error_globalA__mainForm .' <span class="displayBlock">'. $form_status_error_globalB__mainForm .'</span></p>';
 /* // FIN mensaje error en $form_status_ ------------------------------------ */
             
 /* // INICIA MENSAJE ERROR EN POPUP ----------------------------------------- */
                     $form_status_pop__mainForm = '<div class="pop_general pop_warning pop_formStatus" role="alertdialog" aria-labelledby="formError">'
                             . '<div role="document" tabindex="0">'
-                            . '<button type="button" class="button_close button_close_pop hover_grow_S_ani">'. _("Cerrar") .'</button>'
-                            . '<h2 id="formError" class="'. $form_status_pop_h2_error_classes__mainForm .'">'. _("$form_status_error_globalA__mainForm") .'</h2>'
-                            . '<p>'. _("$form_status_error_globalB__mainForm") .'</p>'
-                            . '<p>'. _("$form_status_error_globalC__mainForm") .'</p>'
-                            . '<button type="button" class="button_submit_pop button_submit_pop_formStatus" name="pop_formStatus_close" aria-pressed="false">'. _("OK") .'</button>'
+                            . '<button type="button" class="button_close button_close_pop hover_grow_S_ani">'. $form_status_close_label__mainForm .'</button>'
+                            . '<h2 id="formError" class="'. $form_status_pop_h2_error_classes__mainForm .'">'. $form_status_error_globalA__mainForm .'</h2>'
+                            . '<p>'. $form_status_error_globalB__mainForm .'</p>'
+                            . '<p>'. $form_status_error_globalC__mainForm .'</p>'
+                            . '<button type="button" class="button_submit_pop button_submit_pop_formStatus" name="pop_formStatus_close" aria-pressed="false">OK</button>'
                             . '</div>'
                             . '</div>'
                             . '<div class="modal_global modal_formStatus"></div>';
