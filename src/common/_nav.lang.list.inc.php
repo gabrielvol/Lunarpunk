@@ -31,7 +31,7 @@
     </a>
 </li>
 <li class="flag_alignedLeft">
-    <a href="<?php echo $dir_env; ?>/?l=es" hreflang="es" class="hover_grow_M_ani <?php if($l == 'es_ES'){ echo ' nav_lang_anchor_current'; } ?>">
+    <a href="<?php echo $dir_env; ?>/?l=es_ES" hreflang="es" class="hover_grow_M_ani <?php if($l == 'es_ES'){ echo ' nav_lang_anchor_current'; } ?>">
         <img src="<?php echo $dir_env; ?>/img/flag_es.svg" alt="<?php if($l == 'en_GB'): ?>Switch language to Spanish (Spain)<?php else: ?>Cambiar idioma a Español (España)<?php endif; ?>." />
         <span class="visuallyHidden" lang="es-ES"><?php if($l == 'en_GB'): ?>Spanish (Spain)<?php else: ?>Español (España)<?php endif; ?></span>
     </a>
@@ -55,19 +55,19 @@
     </a>
 </li>
 <li class="flag_alignedLeft">
-    <a href="<?php echo $dir_env; ?>/?l=en" hreflang="en" class="hover_grow_M_ani <?php if($l == 'en_US'){ echo ' nav_lang_anchor_current'; } ?>">
+    <a href="<?php echo $dir_env; ?>/?l=en_US" hreflang="en" class="hover_grow_M_ani <?php if($l == 'en_US'){ echo ' nav_lang_anchor_current'; } ?>">
         <img src="<?php echo $dir_env; ?>/img/flag_us.svg" alt="<?php if($l == 'en_GB'): ?>Switch language to English (United States)<?php else: ?>Cambiar idioma a Inglés (Estados Unidos)<?php endif; ?>." />
         <span class="visuallyHidden" lang="en-US"><?php if($l == 'en_GB'): ?>English (United States)<?php else: ?>Inglés (Estados Unidos)<?php endif; ?></span>
     </a>
 </li>
 <li class="flag_alignedLeft">
-    <a href="<?php echo $dir_env; ?>/?l=es" hreflang="es" class="hover_grow_M_ani <?php if($l == 'es_UY'){ echo ' nav_lang_anchor_current'; } ?>">
+    <a href="<?php echo $dir_env; ?>/?l=es_UY" hreflang="es" class="hover_grow_M_ani <?php if($l == 'es_UY'){ echo ' nav_lang_anchor_current'; } ?>">
         <img src="<?php echo $dir_env; ?>/img/flag_uy.svg" alt="<?php if($l == 'en_GB'): ?>Switch language to Spanish (Uruguay)<?php else: ?>Cambiar idioma a Español (Uruguay)<?php endif; ?>." />
         <span class="visuallyHidden" lang="es-UY"><?php if($l == 'en_GB'): ?>Spanish (Uruguay)<?php else: ?>Español (Uruguay)<?php endif; ?></span>
     </a>
 </li>
 <li class="flag_alignedLeft"><?php /* // REF [14a] */ ?>
-    <a href="<?php echo $dir_env; ?>/zh" hreflang="zh" class="hover_grow_M_ani <?php if($l == 'en_US'){ echo ' nav_lang_anchor_current'; } ?>">
+    <a href="<?php echo $dir_env; ?>/?l=zh_CN" hreflang="zh" class="hover_grow_M_ani <?php if($l == 'zh_CN'){ echo ' nav_lang_anchor_current'; } ?>">
         <img src="<?php echo $dir_env; ?>/img/flag_zh.svg" alt="<?php if($l == 'en_GB'): ?>Switch language to Chinese<?php else: ?>Cambiar idioma a Chino<?php endif; ?>." />
         <span class="visuallyHidden" lang="zh-CN"><?php if($l == 'en_GB'): ?>Chinese<?php else: ?>Chino<?php endif; ?></span>
     </a>

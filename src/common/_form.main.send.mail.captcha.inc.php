@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/form.values.inc.php';
 if($l == 'en_GB'):
     $form_status_close_label__mainForm = 'Close';
 else:
@@ -14,7 +15,7 @@ endif;
 $form_status_marquee__mainForm = $form_status_captcha_ini__mainForm;
 
 /* // Inicia proceso de form luego de form.submit() ------------------------- */
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') == "POST") {
 /*
     ini_set('sendmail_from', 'tampas@gmail.com');
     ini_set('SMTP','mail.dominio.com');
@@ -24,11 +25,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 */
 
 /* // Create variables for form data ---------------------------------------- */
-    $data_nombre__mainForm          = $_POST['data_nombre__mainForm']; 
+    $data_nombre__mainForm          = form_post_text('data_nombre__mainForm');
     /* El resto de las variables estan en `[/src/common/form.var.data.php]` */
     
 /* // REF [50] Google reCaptcha --------------------------------------------- */
-    $data_captchaResponseToken__mainForm                  = $_POST['data_captchaResponseToken__mainForm'];
+    $data_captchaResponseToken__mainForm                  = form_post_text('data_captchaResponseToken__mainForm');
     
 // Construct the url to send your private Secret Key, token and (optionally) IP
 // address of the form submitter to Google to get a spam rating for the

@@ -1,5 +1,6 @@
 <?php
     $dir_env = '';    
+    include_once(__DIR__ . '/var/lang.var.inc.php');
     
     $page_int      = 0;
     $nav_pageCurrent        = 'page_subdomain_SUBDOMAIN';

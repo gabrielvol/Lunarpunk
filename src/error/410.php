@@ -1,5 +1,6 @@
 <?php
     $dir_env = '';
+    include_once(dirname(__DIR__) . '/var/lang.var.inc.php');
      
     include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/var/page.error.var.inc.php');
     

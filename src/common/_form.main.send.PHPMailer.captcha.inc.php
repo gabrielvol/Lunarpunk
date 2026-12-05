@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/form.values.inc.php';
 ob_start();
 
 /*
@@ -12,7 +13,7 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 /* // Inicia proceso de form luego de form.submit() ------------------------- */
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') == "POST") {
     
 /* // Import the PHPMailer class into the global namespace ------------------ */
     $phpMailerBase = $_SERVER['DOCUMENT_ROOT'] . '/PHPMailer/src/';
@@ -27,12 +28,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 $form_status_marquee__mainForm = $form_status_captcha_ini__mainForm;
 
 /* // Create variables for form data ---------------------------------------- */
-    $data_nombre__mainForm = $_POST['data_nombre__mainForm'];
+    $data_nombre__mainForm = form_post_text('data_nombre__mainForm');
     /* El resto de las variables estan en `[/src/common/form.var.data.php]` */
-    $data_mensaje__mainForm = $_POST['data_mensaje__mainForm'];
+    $data_mensaje__mainForm = form_post_text('data_mensaje__mainForm');
     
 /* // REF [50] Google reCaptcha --------------------------------------------- */
-    $data_captchaResponseToken__mainForm = $_POST['data_captchaResponseToken__mainForm'];
+    $data_captchaResponseToken__mainForm = form_post_text('data_captchaResponseToken__mainForm');
     
 /* Construct the url to send your private Secret Key, token and (optionally) IP
  * address of the form submitter to Google to get a spam rating for the

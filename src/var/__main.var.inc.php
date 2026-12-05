@@ -12,6 +12,8 @@
    #php #variables #includes #filemtime
 */
 
+include_once(__DIR__ . '/lang.var.inc.php');
+
 /* // Entorno privado: /stage y /test no se indexan */
 include('entorno.privado.inc.php');
 
@@ -31,7 +33,7 @@ include('act/nav.act.inc.php');
     
     
 /* // Data ------------------------------------------------------------------ */
-include_once(__DIR__ . '/lang.var.inc.php');
+
 //include('date.var.inc.php');
 include('url.var.inc.php');
 // include('web.var.inc.php');

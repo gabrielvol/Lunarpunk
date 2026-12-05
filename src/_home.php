@@ -1,5 +1,6 @@
 <?php
     $dir_env = '';
+    include_once(__DIR__ . '/var/lang.var.inc.php');
     
 //    ini_set('display_errors', 0);
 //    ini_set('log_errors', 1);
@@ -13,7 +14,6 @@
 /* Variables únicas de esta página */
 //    $has_CUSTOMVARIABLE     = ($page_CUSTOMVARIABLE) ? 1 : 0;
 //    $has_CUSTOMVARIABLE     = 0;
-//    $lang_GB                = 1;
     
     include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/var/page.index.var.inc.php'); 
     

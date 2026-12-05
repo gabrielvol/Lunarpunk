@@ -1,5 +1,6 @@
 <?php
     $dir_env = '';
+    include_once(__DIR__ . '/var/lang.var.inc.php');
 //    $page_var               = $_GET['page_var']; 
     
     $page_int               = 1;
@@ -18,7 +19,6 @@
     $page_noTrack           = (!empty($dir_env)) ? 1 : 0;
 //    $has_CUSTOMVARIABLE     = ($page_CUSTOMVARIABLE) ? 1 : 0;
 //    $has_CUSTOMVARIABLE     = 0;
-//    $lang_GB                = 1;    
 
 /* Variables únicas de esta página */
     $page_construccion      = 0;
@@ -29,7 +29,6 @@
     $has_form               = 0; /* // REF [36] Form variables */
 //    $has_CUSTOMVARIABLE     = ($page_CUSTOMVARIABLE) ? 1 : 0;
 //    $has_CUSTOMVARIABLE     = 0;
-//    $lang_GB                = 1;
 
 /* 3. Se incluye el archivo de variables */
 //    include($_SERVER['DOCUMENT_ROOT'] . $dir_env . '/var/page.PAGEINT.var.inc.php');

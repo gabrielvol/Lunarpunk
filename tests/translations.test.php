@@ -6,6 +6,7 @@ set_error_handler(static function ($severity, $message, $file, $line) {
 });
 
 $root = dirname(__DIR__);
+require_once $root . '/src/common/form.values.inc.php';
 $checks = 0;
 function check($condition, $message) {
     global $checks;
@@ -14,6 +15,8 @@ function check($condition, $message) {
 }
 
 function renderMarkup($markup, $locale, $variables = []) {
+    global $root;
+    $markup = str_replace("__DIR__ . '/form.values.inc.php'", var_export($root . '/src/common/form.values.inc.php', true), $markup);
     $scope = array_merge([
         'l' => $locale,
         'site_lang_HTML_attr' => str_replace('_', '-', $locale),

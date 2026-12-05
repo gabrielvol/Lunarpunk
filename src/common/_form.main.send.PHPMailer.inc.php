@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/form.values.inc.php';
 ob_start();
 
 /*
@@ -11,7 +12,7 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 /* // Inicia proceso de form luego de form.submit() ------------------------- */
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') == "POST") {
     
 /* // Import the PHPMailer class into the global namespace ------------------ */
     $phpMailerBase = $_SERVER['DOCUMENT_ROOT'] . '/PHPMailer/src/';
@@ -23,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     require_once $phpMailerBase . 'SMTP.php';
     
 /* // Create variables for form data ---------------------------------------- */
-    $data_nombre__mainForm = $_POST['data_nombre__mainForm'];
+    $data_nombre__mainForm = form_post_text('data_nombre__mainForm');
         
     /* El resto de las variables estan en `[/src/common/form.var.data.php]` */
 
@@ -41,7 +42,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 /* // INICIA VALIDACIÓN en .form_validation_span ---------------------------- */
     if(!isset($data_nombre__mainForm) || trim($data_nombre__mainForm) == ''){
         $form_validation_span_msg_data_nombre__mainForm = $form_validation_msg_data_nombre__mainForm;
-        $form_validation_span_msg_data_nombre_en__mainForm = $form_validation_msg_data_nombre_en__mainForm;
         $form_validation_span_class_data_nombre__mainForm = " form_validation_span_active";
         $form_validation_input_class_data_nombre__mainForm = " form_validation_input_invalid";
         $form_input_autofocus_data_nombre__mainForm = "autofocus";

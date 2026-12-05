@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/form.values.inc.php';
 /*
 // REF [29] Form Status OK, tick
 */
@@ -11,7 +12,7 @@ if (isset($_POST['button_form_submit__mainForm'])){
     
 
 /* // Create variables for form data ---------------------------------------- */
-    $data_nombre__mainForm          = $_POST['data_nombre__mainForm'];
+    $data_nombre__mainForm          = form_post_text('data_nombre__mainForm');
     /* El resto de las variables estan en `[/src/common/form.var.data.php]` */    
 
 /* // INICIA VALIDACIÓN EN .form_validation_div ----------------------------- *
