@@ -12,6 +12,7 @@ const gulpSass     = require('gulp-sass')(require('sass'));
 const postcss      = require('gulp-postcss');
 const { pipeline } = require('node:stream/promises');
 const { Transform } = require('node:stream');
+const { existsSync } = require('node:fs');
 const autoprefixer = require('autoprefixer');
 const cssnano      = require('cssnano');
 const log          = require('fancy-log');
@@ -37,10 +38,16 @@ function prepareSourceMap() {
     objectMode: true,
     transform(file, encoding, callback) {
       try {
-        file.sourceMap.sources = file.sourceMap.sources.map(source =>
-          path.relative(path.resolve(paths.cssOutTemp), path.resolve(file.base, source))
-            .split(path.sep).join('/')
-        );
+        file.sourceMap.sources = file.sourceMap.sources.map(source => {
+          const sourcePath = path.resolve(file.base, source);
+          // gulp-sass removes file: from Sass URLs but keeps URI escapes on
+          // imported paths. Prefer literal filenames (including %) if present.
+          const resolved = existsSync(sourcePath)
+            ? sourcePath
+            : path.resolve(file.base, decodeURIComponent(source));
+          return path.relative(path.resolve(paths.cssOutTemp), resolved)
+            .split(path.sep).join('/');
+        });
         file.contents = Buffer.from(file.contents.toString().trimEnd() + '\n');
         callback(null, file);
       } catch (err) {
@@ -55,7 +62,7 @@ function compileSass() {
   const t0 = Date.now();
   const jobs = paths.scssEntries.map(entry => {
     return pipeline(
-      src(entry.in, { sourcemaps: true }),
+      src(entry.in, { sourcemaps: true, allowEmpty: false }),
       gulpSass({ style: 'expanded' }),
       prepareSourceMap(),
       dest(paths.cssOutTemp, { sourcemaps: '.' })

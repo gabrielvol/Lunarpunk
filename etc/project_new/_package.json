@@ -1,0 +1,38 @@
+{
+  "name": "NombreDelProyecto",
+  "version": "1.0.0",
+  "description": "NombreDelProyecto",
+  "scripts": {
+    "build": "gulp",
+    "watch": "gulp watch",
+    "start": "gulp watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dir/repo.git"
+  },
+  "homepage": "https://github.com/dir/repo/blob/main/README.md",
+  "author": "Gabriel Volonte",
+  "mail": "tampas@gmail.com",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dir/repo/issues",
+    "mail": "tampas@gmail.com"
+  },
+  "devDependencies": {
+    "gulp": "^5.0.1",
+    "sass": "^1.108.2",
+    "gulp-postcss": "^10.0.0",
+    "postcss": "^8.5.34",
+    "autoprefixer": "^10.7.1",
+    "cssnano": "^6.1.2",
+    "fancy-log": "^2.0.0",
+    "gulp-sass": "^6.0.1"
+  },
+  "browserslist": [
+    "defaults"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
