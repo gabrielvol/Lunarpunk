@@ -514,7 +514,7 @@ a[href^=tel]:visited{
   overflow: hidden;
   white-space: nowrap; }
 
-.txClampled {
+.txClamped {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
