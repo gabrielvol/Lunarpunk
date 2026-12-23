@@ -5,7 +5,8 @@
   "scripts": {
     "build": "gulp",
     "watch": "gulp watch",
-    "start": "gulp watch"
+    "start": "gulp watch",
+    "test:css": "node --test tests/css-build.test.cjs"
   },
   "repository": {
     "type": "git",
@@ -25,7 +26,7 @@
     "gulp-postcss": "^10.0.0",
     "postcss": "^8.5.32",
     "autoprefixer": "^10.4.0",
-    "cssnano": "^6.0.0",
+    "cssnano": "^7.1.9",
     "fancy-log": "^2.0.0",
     "gulp-sass": "^6.0.1"
   },
@@ -34,5 +35,11 @@
   ],
   "engines": {
     "node": ">=20.19.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }

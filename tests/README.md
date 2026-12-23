@@ -1,4 +1,21 @@
-Run from the repository root with PHP 8.0 or newer:
+For CSS build regression checks, use Node 20.19.0 or newer and run from the
+repository root:
+
+```sh
+npm ci --engine-strict
+npm run test:css
+npm run build
+```
+
+The project and new-project template use cssnano 7 to retain Node 20 support.
+SVGO's `css-select` and `css-what` dependencies are overridden to patched major
+versions; those also pull in patched `domutils`. The SVG regression checks
+exercise child, class, and attribute selector matching through the actual
+PostCSS/SVGO pipeline. Color fallbacks, custom properties, and external SVG URL
+parameters and fragments are also covered. Recheck these overrides when
+upgrading SVGO or moving to a newer cssnano major.
+
+Run the PHP suites from the repository root with PHP 8.0 or newer:
 
 ```sh
 php -n tests/translations.test.php
